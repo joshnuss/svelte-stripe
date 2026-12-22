@@ -62,6 +62,12 @@
   .actions {
     gap: 14px;
     flex-wrap: wrap;
+    font-weight: 500;
+  }
+  button,
+  code {
+    font: inherit;
+    letter-spacing: inherit;
   }
   a,
   code {
@@ -75,7 +81,6 @@
     color: white;
     padding: 0 26px;
     box-shadow: 0 5px 12px #6034d426;
-    font-weight: 600;
     text-decoration: none;
   }
   a:hover {
@@ -87,8 +92,6 @@
   }
   code {
     padding: 0 21px;
-    font: 400 17px monospace;
-    letter-spacing: normal;
     background: light-dark(#eae2ff, #382957);
     user-select: text;
   }
@@ -124,9 +127,11 @@
     clip-path: inset(50%);
   }
   @media (min-width: 941px) and (max-width: 1120px) {
+    .actions {
+      font-size: 15px;
+    }
     code {
       padding: 0 12px;
-      font-size: 15px;
     }
     a {
       padding: 0 18px;
@@ -136,18 +141,16 @@
     .actions {
       display: grid;
       grid-template-columns: 1fr;
-    }
-    a {
-      font-size: 14px;
+      padding-inline: 4%;
+      font-size: clamp(14px, 4vw, 16px);
     }
     svg {
       position: absolute;
-      right: 4px;
+      right: 8px;
     }
     code {
       flex: 1;
-      padding: 0 12px;
-      font-size: clamp(14px, 4.3vw, 17px);
+      padding: 0 44px;
     }
     a,
     code {

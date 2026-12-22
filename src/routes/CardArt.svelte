@@ -97,8 +97,11 @@
       bottom: -9%;
     }
     .spark {
-      top: -2%;
-      right: -2%;
+      position: static;
+      margin-left: auto;
+      width: auto;
+      height: 70%;
+      color: #bca3ff;
     }
   }
   @media (max-width: 580px) {
