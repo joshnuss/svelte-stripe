@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CheckoutPreview from './CheckoutPreview.svelte'
+
   const options = [
     {
       name: 'Payment Element',
@@ -24,7 +26,7 @@
 
 <section>
   <div class="title">
-    <h2>Choose your checkout</h2>
+    <h2>Choose your flow</h2>
     <a href="/docs#examples">All examples ↗</a>
   </div>
   <div class="choices">
@@ -54,23 +56,9 @@
       {/each}
     </div>
     <div class="preview" aria-live="polite">
-      <div class="sheet">
-        <strong>Sample order<span>$24.00</span></strong>
-        {#if selected.slug === 'express-checkout'}
-          <div class="wallet">Apple Pay</div>
-          <div class="wallet">Google Pay</div>
-        {:else}
-          {#if selected.slug === 'embedded-checkout'}
-            <div>Email address</div>
-            <div>Card details</div>
-            <div>Billing address</div>
-          {:else}
-            <div>4242 4242 4242 4242</div>
-            <div>12 / 30 &nbsp; &nbsp; •••</div>
-          {/if}
-          <div class="pay">Pay $24.00</div>
-        {/if}
-      </div>
+      {#key selected.slug}
+        <CheckoutPreview flow={selected.slug} />
+      {/key}
     </div>
   </div>
 </section>
@@ -82,8 +70,7 @@
     padding: 74px 0 95px;
   }
   .title,
-  button,
-  strong {
+  button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -110,6 +97,7 @@
   }
   .choices {
     display: grid;
+    align-items: start;
     grid-template-columns: 1fr 1fr;
     gap: 7%;
     margin-top: 44px;
@@ -152,38 +140,13 @@
     place-items: center;
     background: var(--soft);
     border-radius: 22px;
-    padding: 36px 20px;
+    padding: 24px clamp(12px, 4vw, 24px);
+    align-self: stretch;
   }
-  .sheet {
-    width: min(340px, 100%);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface);
-    padding: 24px;
-    box-shadow: 0 10px 30px #231b3610;
-    font-size: 14px;
-  }
-  strong {
-    font-size: 18px;
-    margin-bottom: 18px;
-  }
-  .sheet div {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-top: 8px;
-    color: var(--muted);
-  }
-  .sheet .pay,
-  .sheet .wallet {
-    text-align: center;
-    background: #7c4dff;
-    color: white;
-    font-weight: 600;
-    border: 0;
-  }
-  .sheet .wallet {
-    background: #231b36;
+  @media (min-width: 941px) {
+    .preview {
+      min-height: 500px;
+    }
   }
   @media (max-width: 940px) {
     .choices {
