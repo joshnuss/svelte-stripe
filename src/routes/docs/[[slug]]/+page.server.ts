@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit'
 import MarkdownIt from 'markdown-it'
 import { createHighlighter } from 'shiki'
+import { parseChangelog } from '../../../docs/changelog.js'
 import { pages } from '../../../docs/pages.server.js'
 import type { PageServerLoad } from './$types.js'
 
@@ -24,17 +25,22 @@ export const load: PageServerLoad = async ({ params }) => {
     const code = shiki.codeToHtml(content.trimEnd(), { lang, theme: 'github-dark-default' })
     return `<div class="snippet ${lang}">${code}</div>`
   }
-  const headings = []
-  const tokens = markdown.parse(source, {})
+  type Heading = { title: string; id: string }
+  const headings: (Heading & { releases: Heading[] })[] = []
+  const isChangelog = page.slug === 'changelog'
+  const tokens = isChangelog ? parseChangelog(markdown, source) : markdown.parse(source, {})
   for (const [index, token] of tokens.entries()) {
-    if (token.type !== 'heading_open' || token.tag !== 'h2') continue
+    if (token.type !== 'heading_open') continue
+    const release = isChangelog && token.tag === 'h3'
+    if (token.tag !== 'h2' && !release) continue
     const title = tokens[index + 1].content
     const id = title
       .toLowerCase()
       .replace(/[^a-z0-9. -]/g, '')
       .replaceAll(' ', '-')
     token.attrSet('id', id)
-    headings.push({ title, id })
+    if (release) headings[headings.length - 1].releases.push({ title, id })
+    else headings.push({ title, id, releases: [] })
   }
   return { path, title, headings, html: markdown.renderer.render(tokens, markdown.options, {}) }
 }
