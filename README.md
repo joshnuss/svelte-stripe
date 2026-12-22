@@ -23,7 +23,6 @@ The following components are provided:
 - `<CardCvc/>`: Input field for Card Verification Value.
 - `<Card/>`: All-in-one component that has inputs for card number, expiry, cvc, and zip code.
 - `<Iban/>`: Input field for IBAN (International bank account number).
-- `<Ideal/>`: Input field for iDEAL (payment system used in the Netherlands).
 - `<PaymentElement/>`: All-in-one component that allows the user to choose the type of payment.
 - `<ExpressCheckout/>`: Pay with a wallet without leaving the page using GooglePay, ApplePay, or Link.
 - `<LinkAuthenticationElement/>`: Ability to use saved payment methods stored in [Link](https://link.co).
@@ -42,7 +41,6 @@ There is example code for:
 - [ApplePay](src/routes/examples/express-checkout)
 - [MicrosoftPay](src/routes/examples/express-checkout)
 - [SEPA direct deposit](src/routes/examples/sepa)
-- [iDEAL](src/routes/examples/ideal)
 - [Alipay](src/routes/examples/alipay)
 - [WeChat Pay](src/routes/examples/wechat-pay)
 - [Konbini](src/routes/examples/konbini)

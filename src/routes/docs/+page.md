@@ -303,37 +303,7 @@ const result = await stripe.confirmSepaDebitPayment(clientSecret, {
 
 #### iDEAL
 
-To accept iDEAL payments, use the `<Ideal>` component:
-
-```svelte
-<Elements {stripe}>
-  <form onsubmit={submit}>
-    <input name="name" bind:value={name} placeholder="Name" />
-    <input name="email" bind:value={email} placeholder="E-mail" type="email" />
-    <Ideal bind:element={idealElement} />
-
-    <button>Pay</button>
-  </form>
-</Elements>
-```
-
-To complete the payment call [`stripe.confirmIdealPayment()`](https://stripe.com/docs/js/payment_intents/confirm_ideal_payment), and make sure the pass a `return_url`:
-
-```javascript
-const result = await stripe.confirmIdealPayment(clientSecret, {
-  payment_method: {
-    ideal: idealElement,
-    billing_details: {
-      name,
-      email
-    }
-  },
-  return_url: `${window.location.origin}/return`
-})
-```
-
-[code](https://github.com/joshnuss/svelte-stripe/tree/main/src/routes/examples/ideal)
-[demo](/examples/ideal)
+Use the [Payment Element](#payment-element) for [iDEAL payments](https://docs.stripe.com/payments/ideal). Enable iDEAL in Stripe and charge in euros. Stripe handles bank selection, so you no longer need a separate bank input.
 
 ### Webhooks
 
@@ -428,7 +398,6 @@ All demos are running in test-mode, any of Stripe's [test card numbers](https://
 - [Google Pay](/examples/express-checkout)
 - [Microsoft Pay](/examples/express-checkout)
 - [SEPA](/examples/sepa)
-- [iDEAL](/examples/ideal)
 - [Alipay](/examples/alipay)
 - [WeChat Pay](/examples/wechat-pay)
 - [Konbini](/examples/konbini)
