@@ -2,7 +2,13 @@
   import { onMount } from 'svelte'
 
   // Public GitHub Sponsors snapshot for the first render and offline builds.
-  let sponsors = $state(['StephenGunn', 'kiwicopple', 'Hejtmus', 'thnxdev', 'syntaxfm'])
+  let sponsors = $state([
+    { login: 'StephenGunn', name: 'Stephen Gunn' },
+    { login: 'kiwicopple', name: 'Copple' },
+    { login: 'Hejtmus', name: 'Filip Holčík' },
+    { login: 'thnxdev', name: 'thanks.dev' },
+    { login: 'syntaxfm', name: 'Syntax' }
+  ])
 
   onMount(async () => {
     try {
@@ -21,19 +27,35 @@
     ><img src="/logos/stripe.svg" width="200" alt="Stripe" /></a
   >
   <div class="faces">
-    {#each sponsors as login}
+    {#each sponsors as { login, name }}
       <a href="https://github.com/{login}" title="@{login}">
         <img
-          src="https://github.com/{login}.png?size=128"
-          width="64"
-          height="64"
-          alt="@{login}"
+          src="https://github.com/{login}.png?size=176"
+          width="88"
+          height="88"
+          alt=""
           loading="lazy"
         />
+        {name}
       </a>
     {/each}
+    <a
+      class="invite"
+      href="https://github.com/sponsors/joshnuss"
+      aria-label="And you: become a sponsor"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path d="M12 21 3.5 12.5a5.7 5.7 0 0 1 8-8l.5.5.5-.5a5.7 5.7 0 0 1 8 8Z" />
+      </svg>
+      And you
+    </a>
   </div>
-  <a class="sponsor" href="https://github.com/sponsors/joshnuss">Become a sponsor ↗</a>
 </section>
 
 <style>
@@ -53,7 +75,7 @@
     font-weight: 660;
   }
   span,
-  .sponsor {
+  .faces .invite {
     color: var(--accent);
   }
   p {
@@ -71,21 +93,48 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: min(3vw, 16px);
-    margin-bottom: 24px;
+    gap: 4px;
   }
-  .faces img {
-    display: block;
-    width: min(15vw, 64px);
+  .faces a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 118px;
+    padding: 14px 4px;
+    border-radius: 16px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    text-decoration: none;
+  }
+  .faces img,
+  .faces svg {
+    width: min(19vw, 88px);
     height: auto;
     border: 1px solid var(--line);
     border-radius: 50%;
   }
-  .sponsor {
-    font-weight: 600;
-    text-decoration: none;
+  .faces svg {
+    padding: min(5vw, 24px);
+    background: var(--soft);
   }
-  .sponsor:hover {
-    text-decoration: underline;
+  .faces a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    background: var(--soft);
+  }
+  @media (max-width: 830px) {
+    .faces {
+      max-width: 362px;
+      margin: auto;
+    }
+    .faces a {
+      width: calc((100% - 8px) / 3);
+      padding: 10px 2px;
+      font-size: clamp(13px, 3.6vw, 14px);
+    }
   }
 </style>
