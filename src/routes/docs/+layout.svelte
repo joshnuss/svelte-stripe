@@ -17,6 +17,7 @@
   import Blocks from '@lucide/svelte/icons/blocks'
   import CodeXml from '@lucide/svelte/icons/code-xml'
   import History from '@lucide/svelte/icons/history'
+  import FileText from '@lucide/svelte/icons/file-text'
   import { guides, reference } from '../../docs/navigation.js'
   import { version } from '../../../package.json'
 
@@ -65,6 +66,7 @@
         </a>
       {/each}
     {/each}
+    <a href={resolve('llms.txt')} data-sveltekit-reload><FileText size={17} />llms.txt</a>
     <div class="sponsor">
       Sponsored by <a href="https://stripe.com"
         ><img src="/logos/stripe.svg" alt="Stripe" width="55" /></a
