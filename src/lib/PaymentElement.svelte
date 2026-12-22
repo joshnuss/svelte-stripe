@@ -33,7 +33,16 @@
     element?: Element
   }
 
-  type Props = Options & Events & Bindables
+  type Props = Options &
+    Events &
+    Bindables & {
+      defaultValues?: {
+        paymentMethods?: {
+          ideal?: { bank?: string }
+          payto?: { usePayId?: boolean }
+        }
+      }
+    }
 
   let {
     element = $bindable(),
@@ -80,7 +89,12 @@
   })
 
   $effect(() => {
-    element?.update(options)
+    const { wallets, ...updates } = options
+    if (typeof updates.layout === 'object') {
+      const { defaultCollapsed, paymentMethodLogoPosition, ...layout } = updates.layout
+      updates.layout = layout
+    }
+    element?.update(updates)
   })
 
   export function blur() {
