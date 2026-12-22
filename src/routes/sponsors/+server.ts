@@ -4,7 +4,7 @@ import { json } from '@sveltejs/kit'
 const query = `query {
   user(login: "joshnuss") {
     sponsorshipsAsMaintainer(first: 100, activeOnly: false, includePrivate: false) {
-      nodes { sponsorEntity { ... on User { login } ... on Organization { login } } }
+      nodes { sponsorEntity { ... on User { login name } ... on Organization { login name } } }
     }
   }
 }`
@@ -25,12 +25,13 @@ export async function GET() {
     })
     const result = await response.json()
     if (!response.ok || result.errors) throw new Error('GitHub rejected the sponsor query')
-    const sponsors = new Set<string>()
+    const sponsors = new Map()
     for (const node of result.data.user.sponsorshipsAsMaintainer.nodes) {
-      const login = node.sponsorEntity?.login
-      if (login && login.toLowerCase() !== 'stripe') sponsors.add(login)
+      if (!node.sponsorEntity) continue
+      const { login, name } = node.sponsorEntity
+      if (login.toLowerCase() !== 'stripe') sponsors.set(login, { login, name: name || login })
     }
-    return json([...sponsors], { headers })
+    return json([...sponsors.values()], { headers })
   } catch {
     console.warn('GitHub Sponsors unavailable. Showing the last public sponsor snapshot.')
     return new Response(null, { status: 503 })
