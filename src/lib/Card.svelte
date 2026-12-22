@@ -5,7 +5,7 @@
     StripeCardElementChangeEvent as ChangeEvent,
     StripeError
   } from '@stripe/stripe-js'
-  import type { ElementsContext } from './d.ts'
+  import type { ElementsContext, NetworksChangeEvent } from './d.js'
   import { getContext, onMount } from 'svelte'
 
   type Events = {
@@ -14,7 +14,7 @@
     onfocus?: (event: { elementType: 'card' }) => any
     onblur?: (event: { elementType: 'card' }) => any
     onescape?: (event: { elementType: 'card' }) => any
-    onnetworkschange?: (event: { elementType: 'card' }) => any
+    onnetworkschange?: (event: NetworksChangeEvent<'card'>) => any
     onloaderror?: (event: { elementType: 'card'; error: StripeError }) => any
   }
 
@@ -48,7 +48,7 @@
     element.on('focus', onfocus)
     element.on('blur', onblur)
     element.on('escape', onescape)
-    element.on('networkschange', onnetworkschange)
+    element.on('networkschange', (event) => onnetworkschange(event as NetworksChangeEvent<'card'>))
     element.on('loaderror', onloaderror)
 
     element.mount(wrapper!)
