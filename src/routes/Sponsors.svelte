@@ -56,7 +56,8 @@
           pathLength="100"
           d="M12 21 3.5 12.5a5.7 5.7 0 0 1 8-8l.5.5.5-.5a5.7 5.7 0 0 1 8 8Z"
         />
-        <use href="#sponsor-heart" stroke-linecap="round" />
+        <use href="#sponsor-heart" />
+        <use href="#sponsor-heart" class="glint" />
       </svg>
       And you
     </a>
@@ -132,13 +133,23 @@
     background: var(--soft);
   }
   .invite use {
-    stroke: light-dark(#c187ff, #f2dcff);
-    stroke-dasharray: 22 78;
+    stroke: #bd79ff;
+    stroke-linecap: round;
+    stroke-dasharray: 26 74;
+    filter: drop-shadow(0 0 1.5px #ae52ff);
     opacity: 0;
+  }
+  .invite .glint {
+    stroke: #fff1ff;
+    stroke-dasharray: 6 94;
+    filter: none;
   }
   @media (prefers-reduced-motion: no-preference) {
     .invite use {
-      animation: sweep 8s linear 2s infinite;
+      animation: sweep 6s linear 2s infinite;
+    }
+    .invite .glint {
+      animation-delay: 1.79s;
     }
   }
   @keyframes sweep {
