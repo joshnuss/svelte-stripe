@@ -31,7 +31,12 @@
     element?: Element
   }
 
-  type Props = Options & Events & Bindables
+  type Props = Options &
+    Events &
+    Bindables & {
+      buttonTheme?: { klarna?: 'dark' | 'light' | 'outlined' }
+      buttonType?: { klarna?: 'continue' | 'pay' }
+    }
 
   let {
     element = $bindable(),
@@ -76,7 +81,17 @@
   })
 
   $effect(() => {
-    element?.update(options)
+    const {
+      buttonTheme,
+      buttonType,
+      applePay,
+      business,
+      lineItems,
+      paymentMethods,
+      shippingRates,
+      ...updates
+    } = options
+    element?.update(updates)
   })
 
   export function blur() {
