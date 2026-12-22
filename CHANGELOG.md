@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0
+
+### Major Changes
+
+- 5d1f083: Upgrade `@stripe/stripe-js` to `^10.5.1` and replace the removed `Ideal` component with `PaymentElement` in your checkout. `EmbeddedCheckout` now uses `createEmbeddedCheckoutPage`.
+
+  Expose payment method availability, payment field changes, card network and loading events, and typed update errors. Address fields and validation now respond to prop changes.
+
 ## 2.0.0
 
 - Removed deprecated `<Container/>` component. Use `<Elements/>` instead.
