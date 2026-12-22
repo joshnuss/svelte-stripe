@@ -21,7 +21,7 @@
 </script>
 
 <section aria-labelledby="sponsors">
-  <h2 id="sponsors">Because of <span>you</span></h2>
+  <h2 id="sponsors"><span>Sponsors</span></h2>
   <p>Svelte Stripe is free and open source.<br />Thank you to our sponsors, past and present.</p>
   <a class="stripe" href="https://stripe.com"
     ><img src="/logos/stripe.svg" width="200" alt="Stripe" /></a
