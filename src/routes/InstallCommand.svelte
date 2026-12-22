@@ -37,13 +37,12 @@
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        {#if feedback === 'Copied'}
-          <path d="M3 10l5 5 9-10" stroke-width="2" />
-        {:else}
+        <g>
           <rect x="7" y="7" width="11" height="11" rx="2" /><path
             d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v2"
           />
-        {/if}
+        </g>
+        <path class="check" d="M3 10l5 5 9-10" stroke-width="2" />
       </svg>
     </button>
     <span role="status">{feedback}</span>
@@ -107,14 +106,34 @@
   svg {
     flex: none;
     margin: 12px;
+    border-radius: 50%;
+    overflow: visible;
+  }
+  .check,
+  .copied g {
+    opacity: 0;
+  }
+  .copied .check {
+    opacity: 1;
   }
   .copied svg {
-    border-radius: 50%;
     box-shadow: 0 0 0 12px light-dark(#ded2ff, #4d3877);
   }
-  button:hover code,
+  button:is(:hover, :focus-visible) code,
   .copied svg {
     background: light-dark(#ded2ff, #4d3877);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    code,
+    svg {
+      transition:
+        background-color 160ms ease,
+        box-shadow 160ms ease;
+    }
+    g,
+    .check {
+      transition: opacity 140ms ease;
+    }
   }
   span {
     position: absolute;
