@@ -152,6 +152,9 @@
     padding: 24px clamp(12px, 4vw, 24px);
   }
   @media (min-width: 941px) {
+    .title a {
+      font-size: 18px;
+    }
     .preview {
       grid-area: 1 / 2 / -1;
       min-height: 500px;

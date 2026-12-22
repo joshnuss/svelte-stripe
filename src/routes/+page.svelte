@@ -8,6 +8,17 @@
   import InstallCommand from './InstallCommand.svelte'
   import Sponsors from './Sponsors.svelte'
 
+  const methods = [
+    ['apple_pay', 'Apple Pay', 'https://www.apple.com/apple-pay/'],
+    ['google_pay', 'Google Pay', 'https://pay.google.com/about/'],
+    ['link', 'Link by Stripe', 'https://link.com/'],
+    ['visa', 'Visa', 'https://www.visa.com/'],
+    ['master', 'Mastercard', 'https://www.mastercard.com/'],
+    ['american_express', 'American Express', 'https://www.americanexpress.com/'],
+    ['paypal', 'PayPal', 'https://www.paypal.com/']
+  ]
+  let tooltip = $state('')
+
   // Old documentation bookmarks have a fragment that never reaches the server.
   const followBookmark = () => {
     const { hash } = location
@@ -18,7 +29,12 @@
   onMount(followBookmark)
 </script>
 
-<svelte:window onhashchange={followBookmark} />
+<svelte:window
+  onhashchange={followBookmark}
+  onkeydown={(event) => {
+    if (event.key === 'Escape') tooltip = ''
+  }}
+/>
 <svelte:head>
   <title>Svelte Stripe | Stripe payments for Svelte</title>
   <meta
@@ -69,13 +85,24 @@
       <p>Supports a wide variety of global and regional payment methods.</p>
     </div>
     <div class="marks">
-      <img src="/logos/payments/apple_pay.svg" alt="Apple Pay" />
-      <img src="/logos/payments/google_pay.svg" alt="Google Pay" />
-      <img src="/logos/payments/link.svg" alt="Link by Stripe" />
-      <img src="/logos/payments/visa.svg" alt="Visa" />
-      <img src="/logos/payments/master.svg" alt="Mastercard" />
-      <img src="/logos/payments/american_express.svg" alt="American Express" />
-      <img src="/logos/payments/paypal.svg" alt="PayPal" />
+      {#each methods as [icon, name, href]}
+        <a
+          {href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onpointerenter={() => (tooltip = icon)}
+          onpointerleave={() => (tooltip = '')}
+          onfocus={() => (tooltip = icon)}
+          onblur={() => {
+            if (tooltip === icon) tooltip = ''
+          }}
+        >
+          <img src="/logos/payments/{icon}.svg" alt={name} />
+          {#if tooltip === icon}
+            <span aria-hidden="true">{name}</span>
+          {/if}
+        </a>
+      {/each}
     </div>
   </section>
   <CheckoutOptions />
@@ -215,7 +242,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 36px 0;
+    padding: 44px 0;
     border-bottom: 1px solid var(--line);
   }
   h2 {
@@ -233,8 +260,38 @@
     justify-content: center;
     gap: min(1.5vw, 18px);
   }
-  .marks img {
+  .marks a {
+    position: relative;
     width: min(6.4vw, 78px);
+    border-radius: 8% / 13%;
+    text-decoration: none;
+  }
+  .marks a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .marks span {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--surface);
+    background: var(--ink);
+    font:
+      500 13px/1.4 Inter,
+      sans-serif;
+    white-space: nowrap;
+  }
+  .marks span::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 -9px;
+  }
+  .marks img {
+    display: block;
+    width: 100%;
     background: light-dark(white, #d1d1d1);
     border: 1px solid light-dark(#bdbdbd, #999);
     border-radius: 8% / 13%;
@@ -273,9 +330,10 @@
     }
     #methods {
       flex-direction: column;
+      gap: 44px;
       text-align: center;
     }
-    .marks img {
+    .marks a {
       width: min(11vw, 74px);
     }
   }
@@ -307,8 +365,15 @@
       flex-wrap: wrap;
       gap: 18px;
     }
-    .marks img {
+    .marks a {
       width: calc((100% - 54px) / 4);
+    }
+    .marks a:nth-child(n + 5) span {
+      top: calc(100% + 9px);
+      bottom: auto;
+    }
+    .marks a:nth-child(n + 5) span::after {
+      inset: -9px 0 100%;
     }
     #methods p {
       max-width: 32ch;

@@ -51,7 +51,11 @@
         stroke-width="1.8"
         aria-hidden="true"
       >
-        <path d="M12 21 3.5 12.5a5.7 5.7 0 0 1 8-8l.5.5.5-.5a5.7 5.7 0 0 1 8 8Z" />
+        <path
+          id="sponsor-heart"
+          d="M12 21 3.5 12.5a5.7 5.7 0 0 1 8-8l.5.5.5-.5a5.7 5.7 0 0 1 8 8Z"
+        />
+        <use href="#sponsor-heart" fill="currentColor" stroke="none" opacity="0.4" />
       </svg>
       And you
     </a>
@@ -69,7 +73,7 @@
   h2 {
     margin: 0;
     padding: 0;
-    font-size: clamp(32px, 5vw, 44px);
+    font-size: clamp(32px, 5vw, 52px);
     line-height: 1.2;
     letter-spacing: -0.04em;
     font-weight: 660;
@@ -126,28 +130,21 @@
     color: var(--accent);
     background: var(--soft);
   }
+  .invite use {
+    clip-path: inset(0 100% 0 0);
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .invite path {
-      transform-origin: center;
-      fill: currentColor;
-      fill-opacity: 0;
-      animation: heartbeat 8s ease-in-out 2s infinite;
+    .invite use {
+      animation: sweep 8s ease-in-out 2s infinite;
     }
   }
-  @keyframes heartbeat {
-    3% {
-      transform: scale(1.12);
-      fill-opacity: 0.25;
+  @keyframes sweep {
+    8% {
+      clip-path: inset(0);
     }
-    6%,
-    13%,
+    16%,
     100% {
-      transform: scale(1);
-      fill-opacity: 0;
-    }
-    9% {
-      transform: scale(1.07);
-      fill-opacity: 0.15;
+      clip-path: inset(0 0 0 100%);
     }
   }
   @media (max-width: 830px) {
