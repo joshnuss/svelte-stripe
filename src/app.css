@@ -1,8 +1,21 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --text-color: #555;
-  --darker-color: #222;
-  --sidebar-color: #9a75ff;
-  --link-color: #7c4dff;
+  color-scheme: light dark;
+  --ink: light-dark(#231b36, #faf8ff);
+  --accent: light-dark(#6034d4, #bfaaff);
+  --line: light-dark(#e6e0f3, #423557);
+  --soft: light-dark(#f5f2ff, #2b2240);
+  --surface: light-dark(white, #181323);
+  --text-color: light-dark(#555, #ded8ee);
+  --darker-color: var(--ink);
+  --sidebar-color: #6034d4;
+  --link-color: #6034d4;
   --light-color: #fff;
   --gray-color: #e1e1e1;
   --background-color: #f1f1f1;
@@ -13,9 +26,9 @@
 }
 
 body {
-  font-family: sans-serif;
+  font-family: Inter, sans-serif;
   color: var(--text-color);
-  background: var(--background-color);
+  background: var(--surface);
   margin: 0;
 }
 
@@ -31,7 +44,7 @@ h1 {
   font-size: 3rem;
   line-height: 3rem;
   letter-spacing: -0.5px;
-  color: var(--link-color);
+  color: var(--accent);
   margin: 2rem 0 4rem 0;
 }
 
@@ -46,14 +59,14 @@ h3 {
 }
 
 a {
-  color: var(--link-color);
+  color: var(--accent);
 }
 
 code {
   display: inline-block;
   padding: 3px;
   border-radius: 3px;
-  background: #e1e1e1;
+  background: var(--soft);
 }
 
 #container {
@@ -97,11 +110,52 @@ code {
   text-decoration: none;
 }
 
-main {
+main:not(.landing) {
+  min-width: 0;
   padding: 4rem;
   font-size: 1.2rem;
   line-height: 1.8rem;
   max-width: 80ch;
+}
+
+.toc button {
+  display: none;
+}
+@media (max-width: 900px) {
+  #container {
+    display: block;
+  }
+  .toc {
+    position: static;
+    height: auto;
+    min-width: 0;
+    padding: 1rem;
+  }
+  .toc button {
+    display: block;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    text-align: left;
+    min-height: 44px;
+  }
+  .toc nav:not(.expanded) {
+    display: none;
+  }
+  main:not(.landing) {
+    padding: 1.25rem;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 1rem 0 2rem;
+  }
+  main img {
+    max-width: 100%;
+  }
 }
 
 pre {
