@@ -303,7 +303,7 @@
     }
     .marks {
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px 24px;
+      gap: 18px;
     }
     .marks img {
       width: min(21vw, 76px);
