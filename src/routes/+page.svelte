@@ -71,10 +71,11 @@
     <div class="marks">
       <img src="/logos/payments/apple_pay.svg" alt="Apple Pay" />
       <img src="/logos/payments/google_pay.svg" alt="Google Pay" />
-      <img src="/logos/payments/paypal.svg" alt="PayPal" />
+      <img src="/logos/payments/link.svg" alt="Link by Stripe" />
       <img src="/logos/payments/visa.svg" alt="Visa" />
       <img src="/logos/payments/master.svg" alt="Mastercard" />
       <img src="/logos/payments/american_express.svg" alt="American Express" />
+      <img src="/logos/payments/paypal.svg" alt="PayPal" />
     </div>
   </section>
   <CheckoutOptions />
@@ -228,9 +229,9 @@
     margin: 6px 0 0;
   }
   .marks {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: clamp(12px, 2vw, 32px);
+    display: flex;
+    justify-content: center;
+    gap: min(1.5vw, 18px);
   }
   .marks img {
     width: min(6.4vw, 78px);
@@ -302,11 +303,12 @@
       border-radius: 12px;
     }
     .marks {
-      grid-template-columns: repeat(3, 1fr);
+      width: min(100%, 358px);
+      flex-wrap: wrap;
       gap: 18px;
     }
     .marks img {
-      width: min(21vw, 76px);
+      width: calc((100% - 54px) / 4);
     }
     #methods p {
       max-width: 32ch;
