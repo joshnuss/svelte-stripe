@@ -9,10 +9,10 @@
     { name: 'Grok', icon: 'grok', url: 'https://grok.com/' }
   ]
   const questions = [
-    'How do I set up Svelte Stripe?',
-    'Which Svelte Stripe flow should I use?',
-    'How do I add Apple Pay with Svelte Stripe?',
-    'How do I test a Stripe payment?'
+    { short: 'How do I get started?', prompt: 'How do I set up Svelte Stripe?' },
+    { short: 'Which flow should I use?', prompt: 'Which Svelte Stripe flow should I use?' },
+    { short: 'How do I add Apple Pay?', prompt: 'How do I add Apple Pay with Svelte Stripe?' },
+    { short: 'How do I test a payment?', prompt: 'How do I test a Stripe payment?' }
   ]
   let assistant = $state(assistants[0])
   let gemini = $derived(assistant.name === 'Gemini')
@@ -95,7 +95,9 @@
           title="Ask {assistant.name} in a new tab"
           aria-label="Ask {assistant.name} in a new tab"
         >
-          <i style:mask-image="url(/logos/assistants/{assistant.icon}.svg)"></i>Ask
+          <i style:mask-image="url(/logos/assistants/{assistant.icon}.svg)"></i><span class="wide"
+            >Ask</span
+          >
         </button>
         <button
           type="button"
@@ -139,8 +141,10 @@
       </p>
     {/if}
     <div class="suggestions">
-      {#each questions as suggestion}
-        <button onclick={() => ask(suggestion)}>{suggestion}</button>
+      {#each questions as { short, prompt }}
+        <button onclick={() => ask(prompt)}>
+          <span class="wide">{prompt}</span><span class="compact">{short}</span>
+        </button>
       {/each}
     </div>
   </div>
@@ -171,7 +175,7 @@
     line-height: 1.2;
     font-weight: 660;
   }
-  span,
+  h2 span,
   .suggestions button:hover {
     color: var(--accent);
   }
@@ -319,10 +323,21 @@
   .suggestions button:hover {
     border-color: var(--accent);
   }
-  @media (max-width: 400px) {
-    .split button {
-      padding: 0 9px 0 12px;
-      gap: 5px;
+  .compact {
+    display: none;
+  }
+  @media (max-width: 580px) {
+    .wide {
+      display: none;
+    }
+    .compact {
+      display: inline;
+    }
+    .split button,
+    .split .picker {
+      width: 44px;
+      justify-content: center;
+      padding: 0;
     }
     input {
       padding-inline: 6px;
