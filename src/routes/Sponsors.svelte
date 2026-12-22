@@ -126,6 +126,30 @@
     color: var(--accent);
     background: var(--soft);
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .invite path {
+      transform-origin: center;
+      fill: currentColor;
+      fill-opacity: 0;
+      animation: heartbeat 8s ease-in-out 2s infinite;
+    }
+  }
+  @keyframes heartbeat {
+    3% {
+      transform: scale(1.12);
+      fill-opacity: 0.25;
+    }
+    6%,
+    13%,
+    100% {
+      transform: scale(1);
+      fill-opacity: 0;
+    }
+    9% {
+      transform: scale(1.07);
+      fill-opacity: 0.15;
+    }
+  }
   @media (max-width: 830px) {
     .faces {
       max-width: 362px;
