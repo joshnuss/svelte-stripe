@@ -5,7 +5,7 @@
   onMount(() => {
     const system = matchMedia('(prefers-color-scheme: dark)')
     const sync = () => {
-      const choice = document.documentElement.style.colorScheme
+      const choice = document.documentElement.dataset.theme
       dark = choice ? choice === 'dark' : system.matches
     }
     sync()
@@ -16,7 +16,7 @@
   const toggle = () => {
     dark = !dark
     const choice = dark ? 'dark' : 'light'
-    document.documentElement.style.colorScheme = choice
+    document.documentElement.dataset.theme = choice
     try {
       localStorage.setItem('svelte-stripe-theme', choice)
     } catch {
@@ -53,6 +53,7 @@
     place-items: center;
     width: 44px;
     height: 44px;
+    margin-inline: -18px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -62,5 +63,10 @@
   button:hover {
     background: var(--soft);
     color: var(--accent);
+  }
+  @media (max-width: 580px) {
+    button {
+      margin-inline: -6px;
+    }
   }
 </style>

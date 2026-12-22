@@ -8,8 +8,7 @@
       // Apply a saved choice before the first paint. Otherwise CSS follows the OS.
       try {
         const theme = localStorage.getItem('svelte-stripe-theme')
-        if (theme === 'light' || theme === 'dark')
-          document.documentElement.style.colorScheme = theme
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
       } catch {
         // Storage can be disabled in private browsing.
       }
