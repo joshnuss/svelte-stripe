@@ -56,6 +56,11 @@
     return () => element?.destroy()
   })
 
+  $effect(() => {
+    const { fields, validation } = options
+    if (fields || validation) element?.update({ fields, validation })
+  })
+
   export function blur() {
     element?.blur()
   }
