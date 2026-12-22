@@ -1,11 +1,11 @@
 <svelte:head>
 
-  <title>svelte-stripe</title>
+  <title>Documentation | Svelte Stripe</title>
   <meta name="keywords" content="svelte,stripe,credit,debit,card,payment,applepay,googlepay,sepa,ideal">
   <meta name="description" content="Everything you need to access Stripe payments with Svelte">
 </svelte:head>
 
-# svelte-stripe
+# Documentation
 
 Everything you need to add [Stripe Elements](https://stripe.com/en-gb-us/payments/elements) to your [Svelte](https://svelte.dev) & [SvelteKit](https://kit.svelte.dev) projects.
 
