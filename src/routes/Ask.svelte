@@ -148,19 +148,25 @@
 
 <style>
   section {
-    background: linear-gradient(var(--surface), var(--soft));
-    border-top: 1px solid var(--line);
-    padding: clamp(48px, 6vw, 80px) 0;
+    display: flex;
+    width: min(1120px, 89%);
+    min-height: min(50vw, 630px);
+    margin: 0 auto clamp(32px, 6vw, 80px);
+    padding: clamp(56px, 8vw, 96px) 0;
+    border: 1px solid var(--line);
+    border-radius: clamp(18px, 3.5vw, 40px);
+    background: radial-gradient(ellipse at 20% 100%, var(--soft), transparent 65%),
+      radial-gradient(ellipse at 80% 0%, var(--soft), transparent 55%);
   }
   section > div {
-    width: min(680px, 89%);
+    width: min(680px, 92%);
     margin: auto;
     text-align: center;
   }
   h2 {
-    margin: 0 0 24px;
+    margin: 0 0 clamp(28px, 4vw, 40px);
     padding: 0;
-    font-size: clamp(22px, 7vw, 40px);
+    font-size: clamp(22px, 6.7vw, 40px);
     letter-spacing: -0.04em;
     line-height: 1.2;
     font-weight: 660;
@@ -298,10 +304,11 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 24px;
+    margin-top: clamp(28px, 4vw, 40px);
   }
   .suggestions button {
     color: var(--muted);
+    text-wrap: balance;
     font-size: 14px;
     font-weight: 500;
     background: var(--surface);
