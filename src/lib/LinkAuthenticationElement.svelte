@@ -2,7 +2,8 @@
   import type {
     StripeLinkAuthenticationElement as Element,
     StripeLinkAuthenticationElementOptions as Options,
-    StripeLinkAuthenticationElementChangeEvent as ChangeEvent
+    StripeLinkAuthenticationElementChangeEvent as ChangeEvent,
+    StripeError
   } from '@stripe/stripe-js'
   import { getContext, onMount } from 'svelte'
   import type { ElementsContext } from './d.ts'
@@ -13,7 +14,7 @@
     onfocus?: (event: { elementType: 'linkAuthentication' }) => any
     onblur?: (event: { elementType: 'linkAuthentication' }) => any
     onescape?: (event: { elementType: 'linkAuthentication' }) => any
-    onloaderror?: (event: { elementType: 'linkAuthentication' }) => any
+    onloaderror?: (event: { elementType: 'linkAuthentication'; error: StripeError }) => any
     onloaderstart?: (event: { elementType: 'linkAuthentication' }) => any
   }
 
