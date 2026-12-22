@@ -19,12 +19,15 @@
   onMount(() => {
     register(stripe)
 
-    stripe.initEmbeddedCheckout(options).then((result) => {
+    let disposed = false
+    stripe.createEmbeddedCheckoutPage(options).then((result) => {
+      if (disposed) return result.destroy()
       checkout = result
       checkout.mount(wrapper!)
     })
 
     return () => {
+      disposed = true
       checkout?.destroy()
     }
   })
