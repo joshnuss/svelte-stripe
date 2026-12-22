@@ -24,9 +24,9 @@
     {#each sponsors as login}
       <a href="https://github.com/{login}" title="@{login}">
         <img
-          src="https://github.com/{login}.png?size=96"
-          width="46"
-          height="46"
+          src="https://github.com/{login}.png?size=128"
+          width="64"
+          height="64"
           alt="@{login}"
           loading="lazy"
         />
@@ -71,11 +71,13 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: min(3vw, 16px);
     margin-bottom: 24px;
   }
   .faces img {
     display: block;
+    width: min(15vw, 64px);
+    height: auto;
     border: 1px solid var(--line);
     border-radius: 50%;
   }
