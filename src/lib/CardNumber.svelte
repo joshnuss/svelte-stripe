@@ -2,9 +2,10 @@
   import type {
     StripeCardNumberElementOptions as Options,
     StripeCardNumberElementChangeEvent as ChangeEvent,
-    StripeCardNumberElement as Element
+    StripeCardNumberElement as Element,
+    StripeError
   } from '@stripe/stripe-js'
-  import type { ElementsContext } from './d.ts'
+  import type { ElementsContext, NetworksChangeEvent } from './d.js'
   import { getContext, onMount } from 'svelte'
 
   type Events = {
@@ -13,6 +14,8 @@
     onfocus?: (event: { elementType: 'cardNumber' }) => any
     onblur?: (event: { elementType: 'cardNumber' }) => any
     onescape?: (event: { elementType: 'cardNumber' }) => any
+    onnetworkschange?: (event: NetworksChangeEvent<'cardNumber'>) => any
+    onloaderror?: (event: { elementType: 'cardNumber'; error: StripeError }) => any
   }
 
   type Bindables = {
@@ -28,6 +31,8 @@
     onfocus = () => {},
     onblur = () => {},
     onescape = () => {},
+    onnetworkschange = () => {},
+    onloaderror = () => {},
     ...options
   }: Props = $props()
 
@@ -43,6 +48,10 @@
     element.on('focus', onfocus)
     element.on('blur', onblur)
     element.on('escape', onescape)
+    element.on('networkschange', (event) =>
+      onnetworkschange(event as NetworksChangeEvent<'cardNumber'>)
+    )
+    element.on('loaderror', onloaderror)
 
     element.mount(wrapper!)
 
