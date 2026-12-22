@@ -10,10 +10,11 @@
   let { data }: { data: PageData } = $props()
   const index = $derived(guides.findIndex((g) => g.path === data.path))
   let current = $state('')
+  const headings = $derived(data.headings.flatMap((heading) => [heading, ...heading.releases]))
   const activeIndex = $derived(
     Math.max(
       0,
-      data.headings.findIndex(({ id }) => id === current)
+      headings.findIndex(({ id }) => id === current)
     )
   )
   const legacy: Record<string, string> = {
@@ -32,7 +33,6 @@
   }
 
   function track() {
-    const headings = data.headings
     let active = headings[0]?.id
     for (const { id } of headings) {
       const heading = document.getElementById(id)
@@ -77,10 +77,20 @@
     <nav class="outline" aria-label="On this page">
       <h2><List size={16} /> On this page</h2>
       <div class="sections" style:--active={activeIndex}>
-        {#each data.headings as heading, i}
-          <a href="#{heading.id}" aria-current={activeIndex === i ? 'location' : undefined}
+        {#each data.headings as heading}
+          <a
+            href="#{heading.id}"
+            class:major={heading.releases.length > 0}
+            aria-current={headings[activeIndex].id === heading.id ? 'location' : undefined}
             >{heading.title}</a
           >
+          {#each heading.releases as release}
+            <a
+              class="release"
+              href="#{release.id}"
+              aria-current={current === release.id ? 'location' : undefined}>{release.title}</a
+            >
+          {/each}
         {/each}
       </div>
       <select
@@ -89,7 +99,16 @@
         onchange={(event) => goto('#' + event.currentTarget.value)}
       >
         {#each data.headings as heading}
-          <option value={heading.id}>{heading.title}</option>
+          {#if heading.releases.length}
+            <optgroup label={heading.title}>
+              <option value={heading.id}>{heading.title} overview</option>
+              {#each heading.releases as release}
+                <option value={release.id}>{release.title}</option>
+              {/each}
+            </optgroup>
+          {:else}
+            <option value={heading.id}>{heading.title}</option>
+          {/if}
         {/each}
       </select>
     </nav>

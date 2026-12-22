@@ -282,6 +282,13 @@ body:has(dialog[open]) {
     padding: 6px 0 6px 16px;
     color: var(--muted);
   }
+  .outline a.major {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .outline a.release {
+    padding-left: 32px;
+  }
   .outline a[aria-current] {
     color: var(--accent);
     font-weight: 650;
@@ -309,6 +316,19 @@ body:has(dialog[open]) {
     margin-top: 42px;
     font-size: 25px;
     letter-spacing: -0.035em;
+  }
+  article h2:has(+ h3[id]) {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  article h3[id] {
+    padding: 0;
+    margin: 26px 0 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  article h4 {
+    margin: 16px 0 0;
   }
   article h1 + p {
     font-size: 17px;
