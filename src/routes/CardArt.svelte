@@ -1,6 +1,6 @@
 <svg class="spark" viewBox="0 0 80 80" fill="currentColor" aria-hidden="true"
-  ><path
-    d="M30 0Q32 29 60 32Q32 34 30 64Q28 34 0 32Q28 29 30 0M65 42Q66 56 80 57Q66 58 65 73Q64 58 50 57Q64 56 65 42"
+  ><path d="M30 0Q32 29 60 32Q32 34 30 64Q28 34 0 32Q28 29 30 0" /><path
+    d="M65 42Q66 56 80 57Q66 58 65 73Q64 58 50 57Q64 56 65 42"
   /></svg
 >
 <svg class="card" viewBox="0 0 320 196" aria-label="Illustrated violet test card"
@@ -57,6 +57,28 @@
     top: 0;
     width: 14%;
     color: #9a75ff;
+    overflow: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .spark path {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 5s ease-in-out infinite;
+    }
+    .spark path:last-child {
+      animation-delay: 240ms;
+    }
+  }
+  @keyframes twinkle {
+    10% {
+      transform: scale(1.13);
+      filter: brightness(1.22);
+    }
+    22%,
+    100% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
   }
   @media (max-width: 580px) {
     .spark {

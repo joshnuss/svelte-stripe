@@ -138,7 +138,7 @@
   .preview {
     display: grid;
     place-items: center;
-    background: var(--soft);
+    background: light-dark(var(--soft), #202026);
     border-radius: 22px;
     padding: 24px clamp(12px, 4vw, 24px);
     align-self: stretch;

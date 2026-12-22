@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
   import { onMount } from 'svelte'
+  import Ask from './Ask.svelte'
   import CardArt from './CardArt.svelte'
   import CheckoutOptions from './CheckoutOptions.svelte'
   import InstallCommand from './InstallCommand.svelte'
@@ -75,6 +76,7 @@
     </div>
   </section>
   <CheckoutOptions />
+  <Ask />
 </main>
 
 <style>
@@ -205,8 +207,17 @@
     color: var(--accent);
   }
   @media (prefers-reduced-motion: no-preference) {
+    .art:before {
+      animation: drift 6s ease-in-out infinite alternate;
+    }
     .more svg {
       animation: bounce 1.4s ease-in-out 3;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(6px, -9px);
+      opacity: 0.65;
     }
   }
   @keyframes bounce {
@@ -239,11 +250,19 @@
   }
   .marks img {
     width: min(6.4vw, 78px);
-    background: white;
-    border: 1px solid light-dark(#bdbdbd, #888);
+    background: light-dark(white, #d1d1d1);
+    border: 1px solid light-dark(#bdbdbd, #999);
     border-radius: 8% / 13%;
-    filter: grayscale(1);
+    filter: var(--badge-filter, grayscale(1));
     box-shadow: 0 2px 3px #231b3610;
+  }
+  :global([data-theme='dark']) .landing {
+    --badge-filter: grayscale(1) invert(1) brightness(0.9);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) .landing {
+      --badge-filter: grayscale(1) invert(1) brightness(0.9);
+    }
   }
   @media (max-width: 940px) {
     .hero {

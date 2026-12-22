@@ -24,8 +24,8 @@
 <div class="actions">
   <a href="/docs#installation">Get started</a>
   <div class="install">
-    <code bind:this={code}>{command}</code>
     <button onclick={copy} aria-label="Copy {command}" class:copied={feedback === 'Copied'}>
+      <code bind:this={code}>{command}</code>
       <svg
         aria-hidden="true"
         width="20"
@@ -45,8 +45,8 @@
           />
         {/if}
       </svg>
-      <span role="status">{feedback}</span>
     </button>
+    <span role="status">{feedback}</span>
   </div>
 </div>
 
@@ -82,7 +82,7 @@
     background: #6034d4;
   }
   .install {
-    gap: 4px;
+    position: relative;
     color: light-dark(#5426c6, #dccfff);
   }
   code {
@@ -90,21 +90,27 @@
     font: 400 17px monospace;
     letter-spacing: normal;
     background: light-dark(#eae2ff, #382957);
-    user-select: all;
+    user-select: text;
   }
   button {
-    position: relative;
+    width: 100%;
+    gap: 4px;
     color: inherit;
     background: none;
     border: none;
     padding: 0;
-    flex: 0 0 44px;
-    height: 44px;
-    justify-content: center;
-    border-radius: 50%;
+    border-radius: 999px;
   }
-  button:hover,
-  .copied {
+  svg {
+    flex: none;
+    margin: 12px;
+  }
+  .copied svg {
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px light-dark(#ded2ff, #4d3877);
+  }
+  button:hover code,
+  .copied svg {
     background: light-dark(#ded2ff, #4d3877);
   }
   span {
@@ -114,7 +120,7 @@
     font: 500 13px system-ui;
     white-space: nowrap;
   }
-  .copied span {
+  .copied + span {
     clip-path: inset(50%);
   }
   @media (min-width: 941px) and (max-width: 1120px) {

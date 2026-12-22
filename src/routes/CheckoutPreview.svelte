@@ -96,13 +96,13 @@
 
 <style>
   .sheet {
-    --border: light-dark(#d8d6df, #534b62);
+    --border: light-dark(#d8d6df, #60606c);
     width: min(360px, 100%);
-    border: 1px solid var(--line);
+    border: 1px solid light-dark(var(--line), #45454e);
     border-radius: 16px;
-    background: var(--surface);
+    background: light-dark(white, #303037);
     padding: clamp(14px, 4vw, 22px);
-    box-shadow: 0 10px 30px #231b3610;
+    box-shadow: 0 10px 30px light-dark(#231b3610, #0003);
     font-size: 13px;
     font-weight: 500;
     line-height: 1.4;
@@ -135,6 +135,7 @@
   }
   .field {
     padding: 8px 10px;
+    background: light-dark(white, #27272e);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--muted);
@@ -148,8 +149,8 @@
   }
   .methods .field:first-child {
     color: var(--accent);
-    border-color: currentColor;
-    box-shadow: 0 0 0 1px currentColor;
+    border-color: light-dark(currentColor, #9479cf);
+    box-shadow: 0 0 0 1px light-dark(currentColor, transparent);
   }
   .brands {
     display: flex;
@@ -157,7 +158,8 @@
   }
   img {
     width: 23px;
-    background: white;
+    background: light-dark(white, #d1d1d1);
+    filter: var(--badge-filter, none);
     border-radius: 2px;
   }
   .group {
@@ -176,7 +178,6 @@
     margin: 0;
     border: none;
     border-radius: 0;
-    background: var(--surface);
   }
   .pay,
   .wallet {
