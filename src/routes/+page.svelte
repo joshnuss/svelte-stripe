@@ -63,7 +63,7 @@
   <section id="methods">
     <div>
       <h2>Cards and wallets</h2>
-      <p>Availability varies by country, device and Stripe settings.</p>
+      <p>Supports a wide variety of global and regional payment methods.</p>
     </div>
     <div class="marks">
       <img src="/logos/payments/apple_pay.svg" alt="Apple Pay" />
@@ -239,7 +239,11 @@
   }
   .marks img {
     width: min(6.4vw, 78px);
-    filter: grayscale(1) drop-shadow(0 2px 3px #231b3610);
+    background: white;
+    border: 1px solid light-dark(#bdbdbd, #888);
+    border-radius: 8% / 13%;
+    filter: grayscale(1);
+    box-shadow: 0 2px 3px #231b3610;
   }
   @media (max-width: 940px) {
     .hero {
