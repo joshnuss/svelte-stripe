@@ -39,7 +39,7 @@
       <div class="art">
         <HeroDots />
         <div class="editor">
-          <div class="bar"><i></i>Checkout.svelte</div>
+          <div class="bar"><i></i>Checkout.svelte<CardArt /></div>
           <pre><b>&lt;script&gt;</b>
   <em>import</em> * <em>as</em> Stripe <em>from</em> <span>'svelte-stripe'</span>
 <b>&lt;/script&gt;</b>
@@ -48,7 +48,6 @@
   <b>&lt;Stripe.PaymentElement /&gt;</b>
 <b>&lt;/Stripe.Elements&gt;</b></pre>
         </div>
-        <CardArt />
       </div>
     </section>
     <a class="more" href="#benefits"
@@ -148,7 +147,6 @@
     box-shadow:
       0 25px 55px -16px #35148b55,
       0 0 0 7px light-dark(#ffffff50, #ffffff18);
-    overflow: hidden;
     margin-bottom: 30px;
     letter-spacing: normal;
   }
