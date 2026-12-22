@@ -14,9 +14,7 @@
   --surface: light-dark(white, #181323);
   --text-color: light-dark(#555, #ded8ee);
   --darker-color: var(--ink);
-  --sidebar-color: #6034d4;
   --link-color: #6034d4;
-  --light-color: #fff;
   --gray-color: #e1e1e1;
   --background-color: #f1f1f1;
 }
@@ -81,6 +79,7 @@ code {
   display: flex;
   flex-direction: row;
   max-width: 100vw;
+  border-top: 1px solid var(--line);
 }
 
 .toc {
@@ -88,34 +87,43 @@ code {
   position: sticky;
   top: 0;
   height: 100vh;
-  padding: 2rem;
-  background: var(--sidebar-color);
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--line);
   overflow-y: auto;
-  min-width: 300px;
-  color: var(--light-color);
+  flex: 0 0 280px;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .toc ul {
-  display: flex;
-  flex-direction: column;
   list-style: none;
-  padding-left: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.toc ul ul {
+  margin: 0.25rem 0 0.25rem 0.75rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--line);
 }
 
 .toc nav > ul > li > a {
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-.toc nav > ul > li {
-  margin-bottom: 1rem;
+  color: var(--ink);
+  font-weight: 650;
+  margin-top: 0.5rem;
 }
 
 .toc a {
   display: block;
-  padding: 0.2rem;
-  color: var(--light-color);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  color: inherit;
   text-decoration: none;
+}
+
+.toc nav a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  background: var(--soft);
 }
 
 main:not(.landing) {
@@ -136,15 +144,17 @@ main:not(.landing) {
   .toc {
     position: static;
     height: auto;
-    min-width: 0;
-    padding: 1rem;
+    padding: 0.25rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
   }
   .toc button {
     display: block;
     background: none;
     border: none;
-    color: inherit;
+    color: var(--accent);
     font: inherit;
+    font-weight: 600;
     width: 100%;
     text-align: left;
     min-height: 44px;
