@@ -91,9 +91,14 @@
       filter: brightness(1.22);
     }
   }
-  @media (max-width: 580px) {
+  @media (max-width: 940px) {
+    .card {
+      right: 1%;
+      bottom: -9%;
+    }
     .spark {
-      top: -6%;
+      top: -2%;
+      right: -2%;
     }
   }
 </style>
