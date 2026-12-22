@@ -4,7 +4,7 @@ Everything you need to add Stripe Elements to your Svelte project. 100% [SvelteK
 
 > Stripe is now [sponsoring this project](#sponsors)
 
-[Documentation](https://sveltestripe.com)
+[Documentation](https://sveltestripe.com/docs)
 
 ## Used by
 
