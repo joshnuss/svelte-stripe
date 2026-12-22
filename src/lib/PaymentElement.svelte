@@ -4,6 +4,8 @@
     StripePaymentElement as Element,
     StripePaymentElementChangeEvent as ChangeEvent,
     StripeError,
+    StripePaymentElementAvailablePaymentMethodsChangeEvent as AvailabilityEvent,
+    StripePaymentElementFieldChangeEvent as FieldChangeEvent,
     StripePaymentElementCardDetailsChangeEvent as DetailsChangeEvent,
     StripePaymentElementSavedPaymentMethodUpdateEvent as UpdateEvent,
     StripePaymentElementSavedPaymentMethodRemoveEvent as RemoveEvent
@@ -20,6 +22,9 @@
     onloaderror?: (event: { elementType: 'payment'; error: StripeError }) => any
     onloaderstart?: (event: { elementType: 'payment' }) => any
     oncarddetailschange?: (event: DetailsChangeEvent) => any
+    onavailablepaymentmethodschange?: (event: AvailabilityEvent) => any
+    /** Requires Stripe beta access. */
+    onfieldchange?: (event: FieldChangeEvent) => any
     onsavedpaymentmethodupdate?: (event: UpdateEvent) => any
     onsavedpaymentmethodremove?: (event: RemoveEvent) => any
   }
@@ -40,6 +45,8 @@
     onloaderror = () => {},
     onloaderstart = () => {},
     oncarddetailschange = () => {},
+    onavailablepaymentmethodschange,
+    onfieldchange,
     onsavedpaymentmethodupdate = () => {},
     onsavedpaymentmethodremove = () => {},
     ...options
@@ -60,6 +67,10 @@
     element.on('loaderror', onloaderror)
     element.on('loaderstart', onloaderstart)
     element.on('carddetailschange', oncarddetailschange)
+    if (onavailablepaymentmethodschange) {
+      element.on('availablepaymentmethodschange', onavailablepaymentmethodschange)
+    }
+    if (onfieldchange) element.on('fieldchange', onfieldchange)
     element.on('savedpaymentmethodupdate', onsavedpaymentmethodupdate)
     element.on('savedpaymentmethodremove', onsavedpaymentmethodremove)
 
