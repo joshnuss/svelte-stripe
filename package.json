@@ -15,6 +15,7 @@
     "format": "prettier --ignore-path .prettierignore --write --plugin-search-dir=. ."
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@stripe/stripe-js": "^7.3.0",
     "@sveltejs/adapter-vercel": "^5",
     "@sveltejs/kit": "^2.70.2",
@@ -52,13 +53,6 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "release": {
-    "branches": [
-      "main",
-      "next",
-      "svelte-5"
-    ]
   },
   "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
