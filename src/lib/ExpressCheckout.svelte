@@ -3,6 +3,7 @@
     StripeExpressCheckoutElement as Element,
     StripeExpressCheckoutElementOptions as Options,
     StripeExpressCheckoutElementReadyEvent as ReadyEvent,
+    StripeExpressCheckoutElementAvailablePaymentMethodsChangeEvent as AvailabilityEvent,
     StripeExpressCheckoutElementClickEvent as ClickEvent,
     StripeExpressCheckoutElementConfirmEvent as ConfirmEvent,
     StripeExpressCheckoutElementShippingAddressChangeEvent as AddressChangeEvent,
@@ -14,6 +15,7 @@
 
   type Events = {
     onready?: (event: ReadyEvent) => any
+    onavailablepaymentmethodschange?: (event: AvailabilityEvent) => any
     onclick?: (event: ClickEvent) => any
     onfocus?: (event: { elementType: 'expressCheckout' }) => any
     onblur?: (event: { elementType: 'expressCheckout' }) => any
@@ -34,6 +36,7 @@
   let {
     element = $bindable(),
     onready = () => {},
+    onavailablepaymentmethodschange,
     onclick = () => {},
     onfocus = () => {},
     onblur = () => {},
@@ -54,6 +57,9 @@
     element = elements.create('expressCheckout', options)
 
     element.on('ready', onready)
+    if (onavailablepaymentmethodschange) {
+      element.on('availablepaymentmethodschange', onavailablepaymentmethodschange)
+    }
     element.on('click', onclick)
     element.on('focus', onfocus)
     element.on('blur', onblur)
