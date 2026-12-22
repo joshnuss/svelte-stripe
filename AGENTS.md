@@ -1,0 +1,1 @@
+- Keep PR descriptions to one or two short sentences explaining what changed and why.
