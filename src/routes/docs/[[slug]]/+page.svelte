@@ -16,9 +16,12 @@
   const activeIndex = $derived(
     Math.max(
       0,
-      headings.findIndex(({ id }) => id === current)
+      data.headings.findIndex(
+        (heading) => heading.id === current || heading.releases.some(({ id }) => id === current)
+      )
     )
   )
+  const expanded = $derived(data.headings[activeIndex])
   const legacy: Record<string, PathnameWithSearchOrHash> = {
     sponsors: '#sponsors',
     'creating-a-payment-intent': 'docs#create-a-payment-intent',
@@ -84,16 +87,24 @@
           <a
             href="#{heading.id}"
             class={{ major: heading.releases.length > 0 }}
-            aria-current={headings[activeIndex].id === heading.id ? 'location' : undefined}
-            >{heading.title}</a
+            aria-current={(current || expanded.id) === heading.id ? 'location' : undefined}
+            onclick={(event) => {
+              // Let Tab reach the newly expanded releases after keyboard activation.
+              if (heading.releases.length && event.detail === 0) {
+                const link = event.currentTarget
+                requestAnimationFrame(() => link.focus({ preventScroll: true }))
+              }
+            }}>{heading.title}</a
           >
-          {#each heading.releases as release (release.id)}
-            <a
-              class="release"
-              href="#{release.id}"
-              aria-current={current === release.id ? 'location' : undefined}>{release.title}</a
-            >
-          {/each}
+          {#if heading === expanded}
+            {#each heading.releases as release (release.id)}
+              <a
+                class="release"
+                href="#{release.id}"
+                aria-current={current === release.id ? 'location' : undefined}>{release.title}</a
+              >
+            {/each}
+          {/if}
         {/each}
       </div>
       <select
