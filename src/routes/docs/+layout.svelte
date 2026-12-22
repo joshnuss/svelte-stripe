@@ -1,72 +1,101 @@
 <script lang="ts">
-  import '../../prism-theme.css'
+  import GitHubIcon from '../GitHubIcon.svelte'
+  import './docs.css'
+  import { onMount } from 'svelte'
+  import { page } from '$app/stores'
+  import { afterNavigate } from '$app/navigation'
+  import Menu from '@lucide/svelte/icons/menu'
+  import X from '@lucide/svelte/icons/x'
+  import ThemeToggle from '../ThemeToggle.svelte'
+  import Rocket from '@lucide/svelte/icons/rocket'
+  import CreditCard from '@lucide/svelte/icons/credit-card'
+  import Wallet from '@lucide/svelte/icons/wallet'
+  import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left'
+  import Palette from '@lucide/svelte/icons/palette'
+  import Webhook from '@lucide/svelte/icons/webhook'
+  import Blocks from '@lucide/svelte/icons/blocks'
+  import CodeXml from '@lucide/svelte/icons/code-xml'
+  import History from '@lucide/svelte/icons/history'
+  import { guides, reference } from '../../docs/navigation.js'
+  import { version } from '../../../package.json'
+
   let { children } = $props()
-  let expanded = $state(false)
+  let menu: HTMLDialogElement
+  const groups = [
+    {
+      label: 'Guides',
+      items: guides,
+      icons: [Rocket, CreditCard, Wallet, PanelsTopLeft, Palette, Webhook]
+    },
+    { label: 'Reference', items: reference, icons: [Blocks, CodeXml, History] }
+  ]
+  const path = $derived($page.url.pathname)
+  afterNavigate(() => menu.close())
+
+  onMount(() => {
+    // The backdrop and padding both dispatch clicks on the dialog itself.
+    function dismiss(event: MouseEvent) {
+      if (event.target === menu && event.clientX >= menu.getBoundingClientRect().right) {
+        menu.close()
+      }
+    }
+    menu.addEventListener('click', dismiss)
+    return () => menu.removeEventListener('click', dismiss)
+  })
 </script>
 
-<div id="container">
-  <aside class="toc">
-    <button aria-expanded={expanded} aria-controls="contents" onclick={() => (expanded = !expanded)}
-      >On this page {expanded ? '−' : '+'}</button
-    >
-    <nav id="contents" class:expanded aria-label="Documentation">
-      <ul>
-        <li>
-          <a href="/docs#installation">Installation</a>
-        </li>
-        <li>
-          <a href="/docs#docs">Docs</a>
+{#snippet sidebar()}
+  <nav class="sidebar" aria-label="Documentation">
+    {#each groups as group}
+      <h2>{group.label}</h2>
+      {#each group.items as item, i}
+        {@const Icon = group.icons[i]}
+        <a
+          href={item.path}
+          aria-current={path === item.path ? 'page' : undefined}
+          onclick={() => menu.close()}
+        >
+          <Icon size={17} />{item.title}
+        </a>
+      {/each}
+    {/each}
+    <div class="sponsor">
+      Sponsored by <a href="https://stripe.com"
+        ><img src="/logos/stripe.svg" alt="Stripe" width="55" /></a
+      >
+    </div>
+  </nav>
+{/snippet}
 
-          <ul>
-            <li>
-              <a href="/docs#set-up-stripe">Set up Stripe</a>
-            </li>
-            <li>
-              <a href="/docs#creating-a-payment-intent">Creating a payment intent</a>
-            </li>
-            <li>
-              <a href="/docs#accepting-payments">Accepting payments</a>
+<div class="docs">
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" /><span>svelte<span>stripe</span></span>
+      </a>
+      <a class="version" href="/docs/changelog">v{version}</a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="/docs" class:active={guides.some((g) => g.path === path)}>Guides</a>
+        <a href="/docs/components" class:active={path === '/docs/components'}>Components</a>
+        <a href="/docs/examples" class:active={path.startsWith('/docs/examples')}>Examples</a>
+      </nav>
+      <div class="actions">
+        <ThemeToggle />
+        <a class="github" href="https://github.com/joshnuss/svelte-stripe"><GitHubIcon />GitHub</a>
+        <button class="menu" onclick={() => menu.showModal()} aria-haspopup="dialog"
+          ><Menu size={19} /> Menu</button
+        >
+      </div>
+    </div>
+  </header>
 
-              <ul>
-                <li>
-                  <a href="/docs#payment-element">Payment element</a>
-                </li>
-                <li>
-                  <a href="/docs#link-authentication">Link authentication</a>
-                </li>
-                <li>
-                  <a href="/docs#credit-cards">Credit cards</a>
-                </li>
-                <li>
-                  <a href="/docs#googlepay--applepay">GooglePay &amp; ApplePay</a>
-                </li>
-                <li>
-                  <a href="/docs#sepa">SEPA</a>
-                </li>
-                <li>
-                  <a href="/docs#ideal">iDEAL</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href="/docs#webhooks">Webhooks</a>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <a href="/docs#styling">Styling</a>
-        </li>
-        <li>
-          <a href="/docs#examples">Examples</a>
-        </li>
-        <li>
-          <a href="/docs#sponsors">Sponsors</a>
-        </li>
-      </ul>
-    </nav>
-  </aside>
+  <dialog bind:this={menu} aria-label="Navigation">
+    <button class="menu" onclick={() => menu.close()}><X size={18} /> Close</button>
+    {@render sidebar()}
+  </dialog>
 
-  <main>
-    {@render children()}
-  </main>
+  <div class="shell">
+    <aside>{@render sidebar()}</aside>
+    <main>{@render children()}</main>
+  </div>
 </div>

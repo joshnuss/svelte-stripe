@@ -1,0 +1,112 @@
+<script lang="ts">
+  import { afterNavigate, goto } from '$app/navigation'
+  import { mount, unmount } from 'svelte'
+  import CopyButton from './CopyButton.svelte'
+  import List from '@lucide/svelte/icons/list'
+  import ArrowRight from '@lucide/svelte/icons/arrow-right'
+  import { guides } from '../../../docs/navigation.js'
+  import type { PageData } from './$types.js'
+
+  let { data }: { data: PageData } = $props()
+  const index = $derived(guides.findIndex((g) => g.path === data.path))
+  let current = $state('')
+  const activeIndex = $derived(
+    Math.max(
+      0,
+      data.headings.findIndex(({ id }) => id === current)
+    )
+  )
+  const legacy: Record<string, string> = {
+    sponsors: '/#sponsors',
+    'creating-a-payment-intent': '/docs#create-a-payment-intent',
+    'accepting-payments': '/docs/payment-methods',
+    'payment-element': '/docs/payment-element',
+    'link-authentication': '/docs/payment-element#link-authentication',
+    'credit-cards': '/docs/payment-methods#credit-cards',
+    'googlepay--applepay': '/docs/payment-methods#wallet-buttons',
+    sepa: '/docs/payment-methods#sepa',
+    ideal: '/docs/payment-methods#ideal',
+    webhooks: '/docs/webhooks',
+    styling: '/docs/styling',
+    examples: '/docs/examples'
+  }
+
+  function track() {
+    const headings = data.headings
+    let active = headings[0]?.id
+    for (const { id } of headings) {
+      const heading = document.getElementById(id)
+      if (heading && heading.getBoundingClientRect().top <= 150) active = id
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      // Several anchors can share the same scroll position at the end of a short page.
+      const target = document.getElementById(location.hash.slice(1))
+      if (target && target.getBoundingClientRect().top >= 90) active = target.id
+      else if (window.scrollY > 0) active = headings[headings.length - 1]?.id
+    }
+    current = active
+  }
+
+  afterNavigate(() => {
+    const hash = location.hash.slice(1)
+    if (data.path === '/docs' && Object.hasOwn(legacy, hash))
+      goto(legacy[hash], { replaceState: true })
+    track()
+  })
+
+  $effect(() => {
+    data.html
+    const buttons = Array.from(document.querySelectorAll('.snippet'), (target) =>
+      mount(CopyButton, { target, props: { code: target.querySelector('code')! } })
+    )
+    return () => buttons.forEach((button) => unmount(button))
+  })
+</script>
+
+<svelte:head>
+  <title>{data.title} · svelte-stripe</title>
+  <meta
+    name="description"
+    content="{data.title} for svelte-stripe, a library of Stripe payment components for Svelte and SvelteKit."
+  />
+</svelte:head>
+<svelte:window onscroll={track} onresize={track} onhashchange={track} />
+
+<div class="reader">
+  {#if data.headings.length}
+    <nav class="outline" aria-label="On this page">
+      <h2><List size={16} /> On this page</h2>
+      <div class="sections" style:--active={activeIndex}>
+        {#each data.headings as heading, i}
+          <a href="#{heading.id}" aria-current={activeIndex === i ? 'location' : undefined}
+            >{heading.title}</a
+          >
+        {/each}
+      </div>
+      <select
+        aria-label="On this page"
+        value={current}
+        onchange={(event) => goto('#' + event.currentTarget.value)}
+      >
+        {#each data.headings as heading}
+          <option value={heading.id}>{heading.title}</option>
+        {/each}
+      </select>
+    </nav>
+  {/if}
+  <article>
+    <div class="category">{index >= 0 ? 'Guides' : 'Reference'}</div>
+    <h1>{data.title}</h1>
+    {@html data.html}
+    {#if index >= 0 && guides[index + 1]}
+      <a class="next" href={guides[index + 1].path}
+        >Next: {guides[index + 1].title} <ArrowRight size={18} /></a
+      >
+    {/if}
+    <footer>
+      <a href="https://www.npmjs.com/package/svelte-stripe">npm</a> ·
+      <a href="https://github.com/joshnuss/svelte-stripe/blob/main/LICENSE">License</a>
+      · <a href="https://github.com/joshnuss/svelte-stripe">GitHub</a>
+    </footer>
+  </article>
+</div>

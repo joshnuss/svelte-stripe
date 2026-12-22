@@ -1,4 +1,5 @@
 <script lang="ts">
+  import GitHubIcon from './GitHubIcon.svelte'
   import ThemeToggle from './ThemeToggle.svelte'
 </script>
 
@@ -7,14 +8,10 @@
     ><img src="/favicon.svg" alt="" /><span>svelte<span>stripe</span></span></a
   >
   <nav>
-    <a href="/docs">Docs</a><a href="/docs#examples">Examples</a>
+    <a href="/docs">Docs</a><a href="/docs/examples">Examples</a>
     <ThemeToggle />
     <a href="https://github.com/joshnuss/svelte-stripe" aria-label="GitHub"
-      ><svg width="21" viewBox="0 0 24 24" fill="currentColor"
-        ><path
-          d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.91.1-.71.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.04c0 .29.2.64.76.53A11 11 0 0 0 12 1"
-        /></svg
-      ><span>GitHub</span></a
+      ><GitHubIcon /><span>GitHub</span></a
     >
   </nav>
 </header>
