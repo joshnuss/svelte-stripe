@@ -258,7 +258,7 @@ body:has(dialog[open]) {
     position: relative;
     border-left: 2px solid var(--line);
   }
-  .sections::before {
+  .sections:not(:has(.release))::before {
     content: '';
     position: absolute;
     grid-row: 1 / 2;
@@ -292,6 +292,28 @@ body:has(dialog[open]) {
   .outline a[aria-current] {
     color: var(--accent);
     font-weight: 650;
+  }
+  .outline a:focus-visible {
+    outline-offset: -2px;
+  }
+  /* A moving marker can overflow when the previous group collapses. */
+  .sections:has(.release) a[aria-current] {
+    box-shadow: -2px 0 var(--accent);
+  }
+  @media (min-width: 1101px) and (max-height: 800px) {
+    .outline:has(.release) {
+      padding-block: clamp(8px, 10dvh - 36px, 44px);
+
+      .sections {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .major {
+        grid-column: 1 / -1;
+      }
+      a {
+        padding-block: clamp(1px, 4dvh - 16px, 6px);
+      }
+    }
   }
   article {
     padding: 46px 0 64px;
