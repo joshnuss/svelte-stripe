@@ -9,10 +9,10 @@
     { name: 'Grok', icon: 'grok', url: 'https://grok.com/' }
   ]
   const questions = [
-    'How do I set up Svelte Stripe in SvelteKit?',
-    'Which Svelte Stripe checkout flow should I use?',
-    'How do I add Apple Pay and Google Pay with Svelte Stripe?',
-    'How do I test a failed payment with Svelte Stripe?'
+    'How do I set up Svelte Stripe?',
+    'Which Svelte Stripe flow should I use?',
+    'How do I add Apple Pay with Svelte Stripe?',
+    'How do I test a Stripe payment?'
   ]
   let assistant = $state(assistants[0])
   let gemini = $derived(assistant.name === 'Gemini')
@@ -62,7 +62,20 @@
 
 <section aria-labelledby="ask">
   <div>
-    <h2 id="ask">Ask about <span>Svelte Stripe</span></h2>
+    <h2 id="ask">
+      Ask about <span
+        >Svelte Stripe<svg aria-hidden="true" viewBox="0 0 40 40" fill="currentColor">
+          <path
+            d="M16 4Q17 18 31 20Q17 22 16 36Q15 22 1 20Q15 18 16 4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          />
+          <path d="M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0" />
+        </svg></span
+      >
+    </h2>
     <form
       onsubmit={(event) => {
         event.preventDefault()
@@ -71,7 +84,7 @@
     >
       <input
         aria-label="Question about Svelte Stripe"
-        placeholder="Ask a question…"
+        placeholder="Ask anything…"
         bind:value={question}
         oninput={() => (message = '')}
         required
@@ -127,9 +140,7 @@
     {/if}
     <div class="suggestions">
       {#each questions as suggestion}
-        <button onclick={() => ask(suggestion)}
-          >{suggestion}<span aria-hidden="true">↗</span></button
-        >
+        <button onclick={() => ask(suggestion)}>{suggestion}</button>
       {/each}
     </div>
   </div>
@@ -149,7 +160,7 @@
   h2 {
     margin: 0 0 24px;
     padding: 0;
-    font-size: clamp(30px, 3.7vw, 54px);
+    font-size: clamp(22px, 7vw, 40px);
     letter-spacing: -0.04em;
     line-height: 1.2;
     font-weight: 660;
@@ -160,6 +171,12 @@
   }
   h2 span {
     white-space: nowrap;
+  }
+  h2 svg {
+    width: 0.95em;
+    vertical-align: -0.08em;
+    margin-left: 0.24em;
+    color: light-dark(#9063ff, #c1a5ff);
   }
   form,
   .split,
@@ -176,6 +193,9 @@
   }
   form:focus-within {
     border-color: var(--accent);
+  }
+  input::placeholder {
+    color: var(--muted);
   }
   input,
   button {
@@ -274,19 +294,23 @@
     text-wrap: balance;
   }
   .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
     margin-top: 24px;
   }
   .suggestions button {
-    width: 100%;
-    justify-content: space-between;
-    gap: 16px;
-    text-align: left;
+    color: var(--muted);
+    font-size: 14px;
     font-weight: 500;
-    border-top: 1px solid var(--line);
-    padding: 16px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 17px;
   }
-  .suggestions button:last-child {
-    border-bottom: 1px solid var(--line);
+  .suggestions button:hover {
+    border-color: var(--accent);
   }
   @media (max-width: 400px) {
     .split button {

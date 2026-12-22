@@ -37,13 +37,15 @@
     stroke-linejoin="round"
     aria-hidden="true"
   >
-    {#if dark}
-      <circle cx="12" cy="12" r="4" /><path
-        d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-      />
-    {:else}
-      <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-    {/if}
+    <path
+      d={dark
+        ? 'M16 12C16 10 14 8 12 8C10 8 8 10 8 12C8 14 10 16 12 16C14 16 16 14 16 12Z'
+        : 'M21 13C14 15 9 10 11 3C6 3 3 7 3 12C3 17 7 21 12 21C17 21 21 18 21 13Z'}
+    />
+    <path
+      class="rays"
+      d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+    />
   </svg>
 </button>
 
@@ -63,6 +65,21 @@
   button:hover {
     background: var(--soft);
     color: var(--accent);
+  }
+  .rays {
+    transform-origin: center;
+  }
+  button[aria-pressed='false'] .rays {
+    opacity: 0;
+    transform: rotate(-24deg) scale(0.55);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      transition:
+        d 220ms ease-in-out,
+        transform 220ms ease-out,
+        opacity 160ms ease-out;
+    }
   }
   @media (max-width: 580px) {
     button {

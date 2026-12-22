@@ -4,15 +4,7 @@
 
 <header>
   <a href="/" class="logo"
-    ><svg viewBox="0 0 40 40" aria-hidden="true"
-      ><g transform="rotate(-14 20 20)"
-        ><rect x="2" y="7" width="36" height="26" rx="7" fill="#7c4dff" /><path
-          d="M2 15h36"
-          stroke="#cbbaff"
-          stroke-width="5"
-        /><path d="M9 25h9" stroke="white" stroke-width="3" stroke-linecap="round" /></g
-      ></svg
-    ><span>svelte<span>stripe</span></span></a
+    ><img src="/favicon.svg" alt="" /><span>svelte<span>stripe</span></span></a
   >
   <nav>
     <a href="/docs">Docs</a><a href="/docs#examples">Examples</a>
@@ -59,7 +51,7 @@
     font-weight: 750;
     letter-spacing: -1px;
   }
-  .logo svg {
+  .logo img {
     width: 36px;
   }
   nav a:last-child {
@@ -75,7 +67,7 @@
       font-size: 18px;
       gap: 4px;
     }
-    .logo svg {
+    .logo img {
       width: 28px;
     }
     nav {
@@ -91,7 +83,7 @@
     }
   }
   @media (max-width: 400px) {
-    .logo svg {
+    .logo img {
       display: none;
     }
     nav {

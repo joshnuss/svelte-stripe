@@ -4,7 +4,9 @@
   import Ask from './Ask.svelte'
   import CardArt from './CardArt.svelte'
   import CheckoutOptions from './CheckoutOptions.svelte'
+  import HeroDots from './HeroDots.svelte'
   import InstallCommand from './InstallCommand.svelte'
+  import Sponsors from './Sponsors.svelte'
 
   // Old documentation bookmarks have a fragment that never reaches the server.
   const followBookmark = () => {
@@ -34,6 +36,7 @@
         <InstallCommand />
       </div>
       <div class="art">
+        <HeroDots />
         <div class="editor">
           <div class="bar"><i></i>Checkout.svelte</div>
           <pre><b>&lt;script&gt;</b>
@@ -76,6 +79,7 @@
     </div>
   </section>
   <CheckoutOptions />
+  <Sponsors />
   <Ask />
 </main>
 
@@ -133,15 +137,6 @@
     height: 415px;
     display: flex;
     align-items: center;
-  }
-  .art:before {
-    content: '';
-    position: absolute;
-    inset: -18% -30%;
-    background: radial-gradient(#9a75ff70 1px, transparent 1.4px) 0 0/19px 19px;
-    mask-image: radial-gradient(ellipse, black 20%, transparent 72%);
-    z-index: -1;
-    pointer-events: none;
   }
   .editor {
     width: 95%;
@@ -207,17 +202,8 @@
     color: var(--accent);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .art:before {
-      animation: drift 6s ease-in-out infinite alternate;
-    }
     .more svg {
       animation: bounce 1.4s ease-in-out 3;
-    }
-  }
-  @keyframes drift {
-    to {
-      transform: translate(6px, -9px);
-      opacity: 0.65;
     }
   }
   @keyframes bounce {

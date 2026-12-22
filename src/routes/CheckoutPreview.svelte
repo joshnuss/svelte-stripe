@@ -148,9 +148,7 @@
     font-weight: 550;
   }
   .methods .field:first-child {
-    color: var(--accent);
-    border-color: light-dark(currentColor, #9479cf);
-    box-shadow: 0 0 0 1px light-dark(currentColor, transparent);
+    color: var(--ink);
   }
   .brands {
     display: flex;
@@ -197,6 +195,29 @@
   }
   .wallet svg {
     height: 24px;
+  }
+  @media (hover: hover) {
+    .field:hover {
+      border-color: color-mix(in srgb, var(--border), var(--accent) 45%);
+      background: light-dark(#f8f6ff, #34323f);
+      color: var(--ink);
+    }
+    .pay:hover,
+    .wallet:hover {
+      opacity: 0.9;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .field {
+      transition:
+        background-color 140ms,
+        border-color 140ms,
+        color 140ms;
+    }
+    .pay,
+    .wallet {
+      transition: opacity 140ms;
+    }
   }
   @media (max-width: 360px) {
     .sheet {
