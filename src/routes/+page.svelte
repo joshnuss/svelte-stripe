@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation'
   import { onMount } from 'svelte'
   import Ask from './Ask.svelte'
+  import Benefits from './Benefits.svelte'
   import CardArt from './CardArt.svelte'
   import CheckoutOptions from './CheckoutOptions.svelte'
   import HeroDots from './HeroDots.svelte'
@@ -50,7 +51,7 @@
         <CardArt />
       </div>
     </section>
-    <a class="more" href="#methods"
+    <a class="more" href="#benefits"
       >See why developers love Svelte Stripe
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
         ><path
@@ -78,6 +79,7 @@
       <img src="/logos/payments/american_express.svg" alt="American Express" />
     </div>
   </section>
+  <Benefits />
   <CheckoutOptions />
   <Sponsors />
   <Ask />
