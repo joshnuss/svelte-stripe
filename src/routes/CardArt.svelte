@@ -101,4 +101,10 @@
       right: -2%;
     }
   }
+  @media (max-width: 580px) {
+    .card {
+      width: 39%;
+      bottom: -5%;
+    }
+  }
 </style>
