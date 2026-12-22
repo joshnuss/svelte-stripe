@@ -36,6 +36,10 @@
     error = searchParams.get('error')
   })
 
+  /**
+   * Ask the server to create an Afterpay or Clearpay PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/afterpay-clearpay/payment-intent', {
@@ -48,6 +52,10 @@
     return clientSecret
   }
 
+  /**
+   * Send billing and shipping details to Stripe before redirecting for approval.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

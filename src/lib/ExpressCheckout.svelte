@@ -94,18 +94,22 @@
     element?.update(updates)
   })
 
+  /** Move focus out of the wallet buttons. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear values held by the Express Checkout Element. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus into the wallet buttons. */
   export function focus() {
     element?.focus()
   }

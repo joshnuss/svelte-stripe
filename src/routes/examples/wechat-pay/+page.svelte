@@ -20,6 +20,10 @@
     error = searchParams.get('error')
   })
 
+  /**
+   * Ask the server to create a WeChat Pay PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/wechat-pay/payment-intent', {
@@ -35,6 +39,10 @@
     return clientSecret
   }
 
+  /**
+   * Start WeChat Pay authorization and check the resulting payment status.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

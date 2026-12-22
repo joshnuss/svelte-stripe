@@ -18,6 +18,10 @@
     clientSecret = await createPaymentIntent()
   })
 
+  /**
+   * Ask the server to create a PaymentIntent before mounting Elements.
+   * @returns {Promise<string>} Client secret shared by Elements and payment confirmation.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/payment-element/payment-intent', {
       method: 'POST',
@@ -32,6 +36,10 @@
     return clientSecret
   }
 
+  /**
+   * Submit the mounted Elements and confirm the customer's selected payment method.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

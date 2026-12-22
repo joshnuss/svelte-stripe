@@ -8,6 +8,7 @@
   let touching = $state(false)
   let reset: ReturnType<typeof setTimeout>
 
+  /** Copy the snippet or leave it selected for manual copying when the browser blocks access. */
   async function copy() {
     try {
       await navigator.clipboard.writeText(code.textContent!)

@@ -18,6 +18,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a SEPA Direct Debit PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/sepa/payment-intent', {
       method: 'POST',
@@ -32,6 +36,10 @@
     return clientSecret
   }
 
+  /**
+   * Confirm the debit with the IBAN Element and the account holder's billing details.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

@@ -53,18 +53,22 @@
     element?.update(options)
   })
 
+  /** Remove focus without clearing the expiry date. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear only the expiry date, leaving the card number and security code intact. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus to the expiry date field. */
   export function focus() {
     element?.focus()
   }

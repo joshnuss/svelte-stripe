@@ -20,6 +20,10 @@
     error = searchParams.get('error')
   })
 
+  /**
+   * Ask the server to create an Alipay PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/alipay/payment-intent', {
@@ -35,6 +39,10 @@
     return clientSecret
   }
 
+  /**
+   * Start Alipay authorization and tell Stripe where to return the customer.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

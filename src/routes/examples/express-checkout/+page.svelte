@@ -18,6 +18,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a PaymentIntent for the wallet purchase.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/express-checkout/payment-intent', {
       method: 'POST',
@@ -32,6 +36,10 @@
     return clientSecret
   }
 
+  /**
+   * Configure the wallet sheet with the order and required contact details.
+   * @param {ClickEvent} event Stripe's request for checkout options.
+   */
   async function click(event: ClickEvent) {
     const options = {
       emailRequired: true,
@@ -47,6 +55,7 @@
     event.resolve(options)
   }
 
+  /** Validate the wallet details before creating and confirming the PaymentIntent. */
   async function confirm() {
     // avoid processing duplicates
     if (processing || !stripe || !elements) return

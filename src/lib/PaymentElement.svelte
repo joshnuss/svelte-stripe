@@ -97,22 +97,27 @@
     element?.update(updates)
   })
 
+  /** Remove focus without clearing payment details. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear payment details entered in this Element. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus into the payment form. */
   export function focus() {
     element?.focus()
   }
 
+  /** Collapse the payment form without destroying the Element. */
   export function collapse() {
     element?.collapse()
   }

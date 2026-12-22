@@ -56,18 +56,22 @@
     return () => element?.destroy()
   })
 
+  /** Remove focus without clearing the Link email address. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear the email address entered for Link. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus into the Link authentication form. */
   export function focus() {
     element?.focus()
   }

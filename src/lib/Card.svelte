@@ -60,18 +60,22 @@
     element?.update(options)
   })
 
+  /** Remove focus without clearing the card details. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear all card fields in this Element. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus into the card form. */
   export function focus() {
     element?.focus()
   }

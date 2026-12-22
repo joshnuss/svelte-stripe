@@ -33,6 +33,7 @@
     examples: 'docs/examples'
   }
 
+  /** Highlight the visible section, preferring the linked heading at the bottom of the page. */
   function track() {
     const headings = data.headings
     let active = headings[0]?.id

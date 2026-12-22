@@ -37,7 +37,10 @@
   afterNavigate(() => menu.close())
 
   onMount(() => {
-    // The backdrop and padding both dispatch clicks on the dialog itself.
+    /**
+     * Close the drawer only for backdrop clicks, not clicks on its padding.
+     * @param {MouseEvent} event Click dispatched to the dialog.
+     */
     function dismiss(event: MouseEvent) {
       if (event.target === menu && event.clientX >= menu.getBoundingClientRect().right) {
         menu.close()

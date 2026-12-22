@@ -17,6 +17,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a card PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/credit-card/payment-intent', { method: 'POST' })
     const { clientSecret } = await response.json()
@@ -24,6 +28,10 @@
     return clientSecret
   }
 
+  /**
+   * Confirm the payment with the bound card Element and the cardholder's name.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

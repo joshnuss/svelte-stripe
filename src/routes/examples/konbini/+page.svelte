@@ -15,6 +15,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY_JP)
   })
 
+  /**
+   * Ask the server to create a Konbini PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/konbini/payment-intent', {
@@ -27,6 +31,10 @@
     return clientSecret
   }
 
+  /**
+   * Confirm the Konbini order so the customer can pay at a convenience store.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 
