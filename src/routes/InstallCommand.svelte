@@ -125,11 +125,8 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     @media (hover: hover) {
-      button {
-        transition: scale 160ms ease;
-      }
-      button:hover {
-        scale: 1.02;
+      svg:hover g {
+        scale: 1.1;
       }
     }
     code,
@@ -140,7 +137,10 @@
     }
     g,
     .check {
-      transition: opacity 140ms ease;
+      transform-origin: center;
+      transition:
+        opacity 140ms ease,
+        scale 160ms ease;
     }
   }
   span {
