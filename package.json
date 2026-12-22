@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",
-    "@stripe/stripe-js": "^7.3.0",
+    "@stripe/stripe-js": "^10.5.1",
     "@sveltejs/adapter-vercel": "^5",
     "@sveltejs/kit": "^2.70.2",
     "@sveltejs/package": "^2.3.7",
@@ -43,7 +43,7 @@
     "vite": "^6.4.3"
   },
   "peerDependencies": {
-    "@stripe/stripe-js": ">=5",
+    "@stripe/stripe-js": "^10.5.1",
     "svelte": "^5"
   },
   "type": "module",
