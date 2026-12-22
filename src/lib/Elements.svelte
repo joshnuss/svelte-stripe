@@ -4,14 +4,40 @@
   import type {
     Stripe,
     StripeElements,
-    StripeElementsOptions as Options,
+    StripeElementsOptionsClientSecret,
+    StripeElementsOptionsMode,
     StripeElementsUpdateEndEvent
   } from '@stripe/stripe-js'
 
   type Base = {
     stripe: Stripe
     children: Snippet
+    /** Client-side checks only. Enforce payment restrictions on the server too. */
+    disallowedCardBrands?: (
+      | 'visa'
+      | 'mastercard'
+      | 'american_express'
+      | 'discover_global_network'
+    )[]
+    disallowedCardFundingTypes?: ('credit' | 'debit' | 'prepaid')[]
   }
+
+  // Documented deferred payment options missing from Stripe.js 10.5.1.
+  type FutureUsage = { setup_future_usage?: 'none' | 'on_session' | 'off_session' }
+  type Options =
+    | StripeElementsOptionsClientSecret
+    | (StripeElementsOptionsMode & {
+        paymentMethodOptions?: {
+          card?: { installments?: { enabled?: boolean } }
+          us_bank_account?: {
+            financial_connections?: { prefetch?: ('balances' | 'ownership' | 'transactions')[] }
+          }
+          satispay?: FutureUsage
+          upi?: FutureUsage
+          sequra?: { setup_future_usage?: 'none' }
+          sunbit?: { setup_future_usage?: 'none' }
+        }
+      })
 
   type Events = {
     onupdateend?: (event: StripeElementsUpdateEndEvent) => any
@@ -32,8 +58,8 @@
   }: Props = $props()
 
   onMount(() => {
-    // @ts-expect-error
-    elements = stripe.elements(options)
+    // Stripe provides separate overloads for deferred and client-secret integrations.
+    elements = (stripe.elements as (options: Options) => StripeElements)(options)
 
     elements.on('update-end', onupdateend)
 
@@ -41,7 +67,8 @@
   })
 
   $effect(() => {
-    elements?.update(options)
+    const { clientSecret, disallowedCardBrands, disallowedCardFundingTypes, ...updates } = options
+    elements?.update(updates)
   })
 
   setContext('stripe', {
