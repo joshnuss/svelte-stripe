@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1
+
+### Patch Changes
+
+- 37afb4c: Build components and TypeScript declarations with Svelte 5.63 and the new Svelte packaging tools. Keep importing components from `svelte-stripe`.
+
 ## 3.0.0
 
 ### Breaking changes

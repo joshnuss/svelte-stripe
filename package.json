@@ -1,6 +1,6 @@
 {
   "name": "svelte-stripe",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "homepage": "https://sveltestripe.com",
   "license": "MIT",
   "packageManager": "pnpm@10.34.10",
