@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .tool-versions
           package-manager-cache: false
       - uses: pnpm/action-setup@v6
         with:
@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .tool-versions
           package-manager-cache: false
       - uses: pnpm/action-setup@v6
         with:

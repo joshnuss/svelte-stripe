@@ -7,7 +7,7 @@ const config = {
   extensions: ['.svelte', ...mdsvexConfig.extensions],
 
   kit: {
-    adapter: vercel(),
+    adapter: vercel({ runtime: 'nodejs26.x' })
   },
 
   preprocess: [mdsvex(mdsvexConfig)]
