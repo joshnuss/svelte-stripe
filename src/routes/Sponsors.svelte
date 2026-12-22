@@ -27,7 +27,7 @@
     ><img src="/logos/stripe.svg" width="200" alt="Stripe" /></a
   >
   <div class="faces">
-    {#each sponsors as { login, name }}
+    {#each sponsors as { login, name } (login)}
       <a href="https://github.com/{login}" title="@{login}">
         <img
           src="https://github.com/{login}.png?size=176"

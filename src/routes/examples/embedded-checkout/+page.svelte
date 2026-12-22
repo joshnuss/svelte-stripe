@@ -1,12 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { EmbeddedCheckout } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { EmbeddedCheckout } from '#lib/index.js'
   import type { Stripe } from '@stripe/stripe-js'
 
   let { data } = $props()
-
   let stripe = $state<Stripe | null>()
 
   onMount(async () => {

@@ -1,9 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { loadStripe } from '@stripe/stripe-js'
   import type { Stripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
 
   let stripe = $state<Stripe | null>()
   let error = $state<string | null>()
@@ -15,9 +16,14 @@
 
     // check if ?error=true query string is set
     const searchParams = new URLSearchParams(window.location.search)
+
     error = searchParams.get('error')
   })
 
+  /**
+   * Ask the server to create a WeChat Pay PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/wechat-pay/payment-intent', {
@@ -27,11 +33,16 @@
       },
       body: JSON.stringify({ email })
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret
   }
 
+  /**
+   * Start WeChat Pay authorization and check the resulting payment status.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 
@@ -61,7 +72,7 @@
       processing = false
     } else {
       // payment succeeded, redirect to "thank you" page
-      goto('/examples/wechat-pay/thanks')
+      goto(resolve('/examples/wechat-pay/thanks'))
     }
   }
 </script>

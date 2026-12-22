@@ -1,13 +1,12 @@
 <script lang="ts">
-  import type {
-    StripeExpressCheckoutElementClickEvent as ClickEvent,
-    StripeExpressCheckoutElementConfirmEvent as ConfirmEvent
-  } from '@stripe/stripe-js'
+  import type { StripeExpressCheckoutElementClickEvent as ClickEvent } from '@stripe/stripe-js'
+
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { Elements, ExpressCheckout } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { Elements, ExpressCheckout } from '#lib/index.js'
   import type { Stripe, StripeElements } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>(null)
@@ -19,6 +18,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a PaymentIntent for the wallet purchase.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/express-checkout/payment-intent', {
       method: 'POST',
@@ -27,11 +30,16 @@
       },
       body: JSON.stringify({})
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret
   }
 
+  /**
+   * Configure the wallet sheet with the order and required contact details.
+   * @param {ClickEvent} event Stripe's request for checkout options.
+   */
   async function click(event: ClickEvent) {
     const options = {
       emailRequired: true,
@@ -47,7 +55,8 @@
     event.resolve(options)
   }
 
-  async function confirm(event: ConfirmEvent) {
+  /** Validate the wallet details before creating and confirming the PaymentIntent. */
+  async function confirm() {
     // avoid processing duplicates
     if (processing || !stripe || !elements) return
 
@@ -64,6 +73,7 @@
 
     // create payment intent server side
     const clientSecret = await createPaymentIntent()
+
     const return_url = new URL(
       '/examples/express-checkout/thanks',
       window.location.origin
@@ -87,7 +97,7 @@
       processing = false
     } else {
       // payment succeeded, redirect to "thank you" page
-      goto('/examples/express-checkout/thanks')
+      goto(resolve('/examples/express-checkout/thanks'))
     }
   }
 </script>

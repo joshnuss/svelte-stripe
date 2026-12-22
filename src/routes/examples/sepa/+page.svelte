@@ -1,9 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { Elements, Iban } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { Elements, Iban } from '#lib/index.js'
   import type { Stripe, StripeIbanElement } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>()
@@ -17,6 +18,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a SEPA Direct Debit PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/sepa/payment-intent', {
       method: 'POST',
@@ -25,11 +30,16 @@
       },
       body: JSON.stringify({ amount: 2000 })
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret
   }
 
+  /**
+   * Confirm the debit with the IBAN Element and the account holder's billing details.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 
@@ -61,7 +71,7 @@
       processing = false
     } else {
       // payment succeeded, redirect to "thank you" page
-      goto('/examples/sepa/thanks')
+      goto(resolve('/examples/sepa/thanks'))
     }
   }
 </script>
@@ -82,6 +92,7 @@
   <Elements {stripe}>
     <form onsubmit={submit}>
       <input name="name" bind:value={name} placeholder="Name" disabled={processing} />
+
       <input
         name="email"
         bind:value={email}

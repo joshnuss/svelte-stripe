@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit'
 import Stripe from 'stripe'
-import { SECRET_STRIPE_KEY_JP } from '$env/static/private'
+import { SECRET_STRIPE_KEY_JP } from '$app/env/private'
 
 const stripe = new Stripe(SECRET_STRIPE_KEY_JP)
 

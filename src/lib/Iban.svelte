@@ -52,18 +52,22 @@
     element?.update(options)
   })
 
+  /** Remove focus without clearing the IBAN. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear the IBAN so the customer can enter a different account. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus to the IBAN field. */
   export function focus() {
     element?.focus()
   }

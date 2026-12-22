@@ -4,16 +4,18 @@ After the payment succeeds or fails, Stripe will send out a webhook, which can b
 
 Verify the signature in the `stripe-signature` header against the raw request body before processing an event.
 
+In SvelteKit 3, add `STRIPE_WEBHOOK_SECRET: {}` alongside `SECRET_STRIPE_KEY` in [your environment declarations](/docs#set-up-stripe). Set its value to the endpoint's signing secret in `.env`.
+
 Here's an example of handling a `charge.succeeded` webhook with SvelteKit:
 
 ```javascript
 // in src/routes/stripe/webhooks/+server.js
 import Stripe from 'stripe'
 import { error, json } from '@sveltejs/kit'
-import { env } from '$env/dynamic/private'
+import { SECRET_STRIPE_KEY, STRIPE_WEBHOOK_SECRET } from '$app/env/private'
 
 // init api client
-const stripe = new Stripe(env.SECRET_STRIPE_KEY)
+const stripe = new Stripe(SECRET_STRIPE_KEY)
 
 // endpoint to handle incoming webhooks
 export async function POST({ request }) {
@@ -28,7 +30,7 @@ export async function POST({ request }) {
 
   // verify it
   try {
-    event = stripe.webhooks.constructEvent(body, signature, env.STRIPE_WEBHOOK_SECRET)
+    event = stripe.webhooks.constructEvent(body, signature, STRIPE_WEBHOOK_SECRET)
   } catch (err) {
     // signature is invalid!
     console.warn('⚠️  Webhook signature verification failed.', err.message)

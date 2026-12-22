@@ -9,7 +9,7 @@ export function GET() {
     const body = markdown.replace(/^```[^\n]*\n[\s\S]*?^```$|\]\(\//gm, (match) =>
       match === '](/' ? `](${homepage}/` : match
     )
-    return `# ${title}\n\nSource: ${homepage}${path}\n\n${body.trim()}`
+    return `# ${title}\n\nSource: ${new URL(path, homepage)}\n\n${body.trim()}`
   })
   return new Response(`# svelte-stripe v${version}\n\n${sections.join('\n\n')}\n`)
 }

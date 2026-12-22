@@ -1,9 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { Elements, CardNumber, CardExpiry, CardCvc } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { Elements, CardNumber, CardExpiry, CardCvc } from '#lib/index.js'
   import type { Stripe, StripeCardNumberElement as Element } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>()
@@ -16,6 +17,10 @@
     stripe = await loadStripe(PUBLIC_STRIPE_KEY)
   })
 
+  /**
+   * Ask the server to create a card PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     const response = await fetch('/examples/credit-card/payment-intent', { method: 'POST' })
     const { clientSecret } = await response.json()
@@ -23,6 +28,10 @@
     return clientSecret
   }
 
+  /**
+   * Confirm the payment with the bound card Element and the cardholder's name.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 
@@ -53,7 +62,7 @@
       processing = false
     } else {
       // payment succeeded, redirect to "thank you" page
-      goto('/examples/credit-card/thanks')
+      goto(resolve('/examples/credit-card/thanks'))
     }
   }
 </script>
@@ -74,6 +83,7 @@
   <Elements {stripe}>
     <form onsubmit={submit}>
       <input name="name" bind:value={name} placeholder="Your name" disabled={processing} />
+
       <CardNumber bind:element={cardElement} classes={{ base: 'input' }} />
 
       <div class="row">

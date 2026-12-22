@@ -118,7 +118,7 @@
         </button>
       </div>
       <div id="providers" popover="auto" role="group" aria-label="AI assistants">
-        {#each assistants as option}
+        {#each assistants as option (option.name)}
           <button
             type="button"
             popovertarget="providers"
@@ -141,7 +141,7 @@
       </p>
     {/if}
     <div class="suggestions">
-      {#each questions as { short, prompt }}
+      {#each questions as { short, prompt } (prompt)}
         <button onclick={() => ask(prompt)}>
           <span class="wide">{prompt}</span><span class="compact">{short}</span>
         </button>

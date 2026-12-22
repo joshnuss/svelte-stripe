@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { onMount } from 'svelte'
   import Ask from './Ask.svelte'
   import CardArt from './CardArt.svelte'
@@ -23,7 +24,7 @@
   const followBookmark = () => {
     const { hash } = location
     if (hash && !document.getElementById(hash.slice(1))) {
-      void goto(`/docs${hash}`, { replaceState: true })
+      void goto(resolve(`docs#${hash.slice(1)}`), { replaceState: true })
     }
   }
   onMount(followBookmark)
@@ -85,7 +86,7 @@
       <p>Supports a wide variety of global and regional payment methods.</p>
     </div>
     <div class="marks">
-      {#each methods as [icon, name, href]}
+      {#each methods as [icon, name, href] (icon)}
         <a
           {href}
           target="_blank"

@@ -4,7 +4,7 @@ import type { RequestHandler } from './$types.js'
 
 // Keep links from the original docs preview working after the move to /docs.
 export const GET: RequestHandler = ({ url }) => {
-  const page = [...guides, ...reference].find(({ path }) => path === `/docs${url.pathname}`)
+  const page = [...guides, ...reference].find(({ path }) => path === `docs${url.pathname}`)
   if (!page) error(404, 'Page not found')
-  redirect(307, page.path + url.search)
+  redirect(307, `/${page.path}${url.search}`)
 }

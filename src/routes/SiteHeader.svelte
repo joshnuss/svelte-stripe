@@ -1,14 +1,15 @@
 <script lang="ts">
+  import { resolve } from '$app/paths'
   import GitHubIcon from './GitHubIcon.svelte'
   import ThemeToggle from './ThemeToggle.svelte'
 </script>
 
 <header>
-  <a href="/" class="logo"
+  <a href={resolve('/')} class="logo"
     ><img src="/favicon.svg" alt="" /><span>svelte<span>stripe</span></span></a
   >
   <nav>
-    <a href="/docs">Docs</a><a href="/docs/examples">Examples</a>
+    <a href={resolve('docs')}>Docs</a><a href={resolve('docs/examples')}>Examples</a>
     <ThemeToggle />
     <a href="https://github.com/joshnuss/svelte-stripe" aria-label="GitHub"
       ><GitHubIcon /><span>GitHub</span></a

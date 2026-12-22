@@ -13,7 +13,7 @@
   })
 </script>
 
-<svg class="spark" class:twinkling viewBox="0 0 80 80" fill="currentColor" aria-hidden="true"
+<svg class={['spark', { twinkling }]} viewBox="0 0 80 80" fill="currentColor" aria-hidden="true"
   ><path d="M30 0Q32 29 60 32Q32 34 30 64Q28 34 0 32Q28 29 30 0" /><path
     onanimationend={() => schedule()}
     d="M65 42Q66 56 80 57Q66 58 65 73Q64 58 50 57Q64 56 65 42"
@@ -32,7 +32,7 @@
     stroke="white"
     stroke-width=".9"
     opacity=".45"
-    >{#each Array.from(Array(32).keys()) as i}<path
+    >{#each Array.from(Array(32).keys()) as i (i)}<path
         d={`M${45 + i * 6} -20 C${275 + i * 5} 40 ${80 + i * 5} 85 ${268 + i * 5} 221`}
       />{/each}</g
   ><rect x="26" y="43" rx="6" width="40" height="30" fill="#f6eaff" /><path

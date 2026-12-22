@@ -62,18 +62,22 @@
     element?.update(options)
   })
 
+  /** Remove focus without clearing the card number. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear the card number field. Use the other Elements to clear expiry and CVC. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus to the card number field. */
   export function focus() {
     element?.focus()
   }

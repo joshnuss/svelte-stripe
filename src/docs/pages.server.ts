@@ -9,7 +9,7 @@ const docs = import.meta.glob<string>('./*.md', {
 })
 
 export const pages = [...guides, ...reference].map(({ path, title }) => {
-  const slug = path.slice('/docs/'.length)
+  const slug = path.slice('docs/'.length)
   const source =
     slug === 'changelog'
       ? changelog.replace(/^# Changelog\s*/, '')

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
   import Address from './Address.svelte'
   import type { Stripe } from '@stripe/stripe-js'
 
@@ -32,22 +32,30 @@
 
     // check if ?error=true query string is set
     const searchParams = new URLSearchParams(window.location.search)
+
     error = searchParams.get('error')
   })
 
+  /**
+   * Ask the server to create an Afterpay or Clearpay PaymentIntent.
+   * @returns {Promise<string>} Client secret for confirming the payment.
+   */
   async function createPaymentIntent() {
     // create payment intent
     const response = await fetch('/examples/afterpay-clearpay/payment-intent', {
       method: 'POST',
-      headers: {
-        'content-type': 'application/json'
-      }
+      headers: { 'content-type': 'application/json' }
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret
   }
 
+  /**
+   * Send billing and shipping details to Stripe before redirecting for approval.
+   * @param {SubmitEvent} event Checkout form submission.
+   */
   async function submit(event: SubmitEvent) {
     event.preventDefault()
 

@@ -23,8 +23,9 @@ test('LLM exports cover the docs navigation and preserve the published examples'
 
   assert.ok(index.includes('https://sveltestripe.com/llms-full.txt'))
   for (const { title, path } of [...guides, ...reference]) {
-    assert.ok(index.includes(`[${title}](https://sveltestripe.com${path})`))
-    assert.ok(full.includes(`# ${title}\n`))
+    const url = `https://sveltestripe.com/${path}`
+    assert.ok(index.includes(`[${title}](${url})`))
+    assert.ok(full.includes(`# ${title}\n\nSource: ${url}\n`))
   }
   assert.doesNotMatch(full, /\]\(\/|<!-- snippet:|\$lib\/|<pre/)
   assert.ok(full.includes("fetch('/payment-intent'"))

@@ -3,8 +3,8 @@ import { guides, reference } from '../../docs/navigation.js'
 
 export const prerender = true
 
-function links(items: typeof guides) {
-  return items.map(({ title, path }) => `- [${title}](${homepage}${path})`).join('\n')
+function links(items: typeof guides | typeof reference) {
+  return items.map(({ title, path }) => `- [${title}](${new URL(path, homepage)})`).join('\n')
 }
 
 export function GET() {

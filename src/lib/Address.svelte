@@ -61,18 +61,22 @@
     if (fields || validation) element?.update({ fields, validation })
   })
 
+  /** Remove focus without clearing the address. */
   export function blur() {
     element?.blur()
   }
 
+  /** Clear all address fields. */
   export function clear() {
     element?.clear()
   }
 
+  /** Remove the Stripe Element permanently. Unmounting the component does this automatically. */
   export function destroy() {
     element?.destroy()
   }
 
+  /** Move focus into the address form. */
   export function focus() {
     element?.focus()
   }
