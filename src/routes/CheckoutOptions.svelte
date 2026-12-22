@@ -28,7 +28,7 @@
 <section>
   <div class="title">
     <h2>Choose your flow</h2>
-    <a href="/docs#examples">All examples ↗</a>
+    <a href="/docs/examples">All examples ↗</a>
   </div>
   <div class="choices">
     {#each options as option}
