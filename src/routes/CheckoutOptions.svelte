@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte'
   import CheckoutPreview from './CheckoutPreview.svelte'
 
   const options = [
@@ -30,17 +31,22 @@
     <a href="/docs#examples">All examples ↗</a>
   </div>
   <div class="choices">
-    <div>
-      {#each options as option}
-        {@const active = selected.slug === option.slug}
-        <article>
+    {#each options as option}
+      {@const active = selected.slug === option.slug}
+      <article>
+        <div class="details">
           <h3>
             <button
               aria-expanded={active}
               aria-disabled={active}
               aria-controls="preview-{option.slug}"
-              onclick={() => (selected = option)}
-              >{option.name}<span aria-hidden="true">{active ? '−' : '+'}</span></button
+              onclick={async (event) => {
+                if (active) return
+                const article = event.currentTarget.closest('article')
+                selected = option
+                await tick()
+                if (article && article.getBoundingClientRect().top < 0) article.scrollIntoView()
+              }}>{option.name}<span aria-hidden="true">{active ? '−' : '+'}</span></button
             >
           </h3>
           <div id="preview-{option.slug}" hidden={!active}>
@@ -52,14 +58,14 @@
               >
             </div>
           </div>
-        </article>
-      {/each}
-    </div>
-    <div class="preview" aria-live="polite">
-      {#key selected.slug}
-        <CheckoutPreview flow={selected.slug} />
-      {/key}
-    </div>
+        </div>
+        {#if active}
+          <div class="preview" aria-live="polite">
+            <CheckoutPreview flow={option.slug} />
+          </div>
+        {/if}
+      </article>
+    {/each}
   </div>
 </section>
 
@@ -97,9 +103,9 @@
   }
   .choices {
     display: grid;
-    align-items: start;
     grid-template-columns: 1fr 1fr;
-    gap: 7%;
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: 7%;
     margin-top: 44px;
   }
   button {
@@ -119,9 +125,12 @@
     color: var(--accent);
   }
   article {
+    display: contents;
+  }
+  .details {
     border-top: 1px solid var(--line);
   }
-  article:last-child {
+  article:last-child .details {
     border-bottom: 1px solid var(--line);
   }
   p {
@@ -141,18 +150,26 @@
     background: light-dark(var(--soft), #202026);
     border-radius: 22px;
     padding: 24px clamp(12px, 4vw, 24px);
-    align-self: stretch;
   }
   @media (min-width: 941px) {
     .preview {
+      grid-area: 1 / 2 / -1;
       min-height: 500px;
     }
   }
   @media (max-width: 940px) {
     .choices {
-      grid-template-columns: 1fr;
-      gap: 25px;
+      display: block;
       margin-top: 24px;
+    }
+    article {
+      display: block;
+    }
+    article:last-child .details {
+      border-bottom: none;
+    }
+    .preview {
+      margin-bottom: 24px;
     }
     .title {
       align-items: start;
