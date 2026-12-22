@@ -124,6 +124,14 @@
     background: light-dark(#ded2ff, #4d3877);
   }
   @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      button {
+        transition: scale 160ms ease;
+      }
+      button:hover {
+        scale: 1.02;
+      }
+    }
     code,
     svg {
       transition:
