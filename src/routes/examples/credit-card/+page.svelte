@@ -1,9 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation'
+  import { resolve } from '$app/paths'
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { Elements, CardNumber, CardExpiry, CardCvc } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { Elements, CardNumber, CardExpiry, CardCvc } from '#lib/index.js'
   import type { Stripe, StripeCardNumberElement as Element } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>()
@@ -53,7 +54,7 @@
       processing = false
     } else {
       // payment succeeded, redirect to "thank you" page
-      goto('/examples/credit-card/thanks')
+      goto(resolve('/examples/credit-card/thanks'))
     }
   }
 </script>
@@ -74,6 +75,7 @@
   <Elements {stripe}>
     <form onsubmit={submit}>
       <input name="name" bind:value={name} placeholder="Your name" disabled={processing} />
+
       <CardNumber bind:element={cardElement} classes={{ base: 'input' }} />
 
       <div class="row">

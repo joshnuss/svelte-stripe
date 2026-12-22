@@ -1,5 +1,5 @@
 import Stripe from 'stripe'
-import { SECRET_STRIPE_KEY, STRIPE_WEBHOOK_SECRET } from '$env/static/private'
+import { SECRET_STRIPE_KEY, STRIPE_WEBHOOK_SECRET } from '$app/env/private'
 import { error } from '@sveltejs/kit'
 
 const stripe = new Stripe(SECRET_STRIPE_KEY)
@@ -9,6 +9,7 @@ export async function POST({ request }) {
   const signature = request.headers.get('stripe-signature')
 
   if (!signature) return error(401)
+  if (!STRIPE_WEBHOOK_SECRET) error(500, 'Webhook signing secret not configured')
 
   let event
 

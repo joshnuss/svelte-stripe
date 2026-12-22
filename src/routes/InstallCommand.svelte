@@ -1,5 +1,6 @@
 <script>
   import { onDestroy } from 'svelte'
+  import { resolve } from '$app/paths'
   const command = 'pnpm add svelte-stripe'
   /** @type {HTMLElement} */
   let code
@@ -22,9 +23,9 @@
 </script>
 
 <div class="actions">
-  <a href="/docs#installation">Get started</a>
+  <a href={resolve('docs#installation')}>Get started</a>
   <div class="install">
-    <button onclick={copy} aria-label="Copy {command}" class:copied={feedback === 'Copied'}>
+    <button onclick={copy} aria-label="Copy {command}" class={{ copied: feedback === 'Copied' }}>
       <code bind:this={code}>{command}</code>
       <svg
         aria-hidden="true"

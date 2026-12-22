@@ -31,8 +31,7 @@
 
 <button
   aria-label="Copy code"
-  class:copied={status === 'Copied'}
-  class:touching
+  class={{ copied: status === 'Copied', touching }}
   ontouchstart={() => (touching = true)}
   ontouchend={() => (touching = false)}
   ontouchcancel={() => (touching = false)}
@@ -44,7 +43,7 @@
     <Copy size={17} />
   {/if}
 </button>
-<span role="status" class:manual={status && status !== 'Copied'}>{status}</span>
+<span role="status" class={{ manual: status && status !== 'Copied' }}>{status}</span>
 
 <style>
   button {

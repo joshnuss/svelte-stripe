@@ -8,7 +8,7 @@ import type { PageServerLoad } from './$types.js'
 export const prerender = true
 
 const pages = [...guides, ...reference]
-export const entries = () => pages.map(({ path }) => ({ slug: path.slice('/docs/'.length) }))
+export const entries = () => pages.map(({ path }) => ({ slug: path.slice('docs/'.length) }))
 const docs = import.meta.glob<string>('../../../docs/*.md', {
   query: '?raw',
   import: 'default',
@@ -20,7 +20,7 @@ const highlighter = createHighlighter({
 })
 
 export const load: PageServerLoad = async ({ params }) => {
-  const page = pages.find((item) => item.path === (params.slug ? `/docs/${params.slug}` : '/docs'))
+  const page = pages.find((item) => item.path === (params.slug ? `docs/${params.slug}` : 'docs'))
   if (!page) error(404, 'Page not found')
   const source =
     params.slug === 'changelog'

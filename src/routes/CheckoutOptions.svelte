@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte'
+  import { resolve } from '$app/paths'
   import CheckoutPreview from './CheckoutPreview.svelte'
 
   const options = [
@@ -21,45 +22,47 @@
       description:
         'Put a complete Stripe checkout inside your page. Create a Checkout Session on your server to get started.'
     }
-  ]
-  let selected = $state(options[0])
+  ] as const
+  let selected = $state<(typeof options)[number]['slug']>(options[0].slug)
+  const choices = $derived(
+    options.map((option) => ({ ...option, active: selected === option.slug }))
+  )
 </script>
 
 <section>
   <div class="title">
     <h2>Choose your flow</h2>
-    <a href="/docs/examples">All examples ↗</a>
+    <a href={resolve('docs/examples')}>All examples ↗</a>
   </div>
   <div class="choices">
-    {#each options as option}
-      {@const active = selected.slug === option.slug}
+    {#each choices as option (option.slug)}
       <article>
         <div class="details">
           <h3>
             <button
-              aria-expanded={active}
-              aria-disabled={active}
+              aria-expanded={option.active}
+              aria-disabled={option.active}
               aria-controls="preview-{option.slug}"
               onclick={async (event) => {
-                if (active) return
+                if (option.active) return
                 const article = event.currentTarget.closest('article')
-                selected = option
+                selected = option.slug
                 await tick()
                 if (article && article.getBoundingClientRect().top < 0) article.scrollIntoView()
-              }}>{option.name}<span aria-hidden="true">{active ? '−' : '+'}</span></button
+              }}>{option.name}<span aria-hidden="true">{option.active ? '−' : '+'}</span></button
             >
           </h3>
-          <div id="preview-{option.slug}" hidden={!active}>
+          <div id="preview-{option.slug}" hidden={!option.active}>
             <p>{option.description}</p>
             <div class="links">
-              <a href="/examples/{option.slug}">Try demo ↗</a><a
+              <a href={resolve(`/examples/${option.slug}`)}>Try demo ↗</a><a
                 href="https://github.com/joshnuss/svelte-stripe/tree/main/src/routes/examples/{option.slug}"
                 >View source ↗</a
               >
             </div>
           </div>
         </div>
-        {#if active}
+        {#if option.active}
           <div class="preview" aria-live="polite">
             <CheckoutPreview flow={option.slug} />
           </div>

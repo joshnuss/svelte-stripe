@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
-  import { Elements, PaymentElement, LinkAuthenticationElement, Address } from '$lib/index.js'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
+  import { Elements, PaymentElement, LinkAuthenticationElement, Address } from '#lib/index.js'
   import type { Stripe, StripeElements } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>()
@@ -26,6 +26,7 @@
       },
       body: JSON.stringify({})
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { loadStripe } from '@stripe/stripe-js'
-  import { PUBLIC_STRIPE_KEY_JP } from '$env/static/public'
+  import { PUBLIC_STRIPE_KEY_JP } from '$app/env/public'
   import type { Stripe } from '@stripe/stripe-js'
 
   let stripe = $state<Stripe | null>()
@@ -19,10 +19,9 @@
     // create payment intent
     const response = await fetch('/examples/konbini/payment-intent', {
       method: 'POST',
-      headers: {
-        'content-type': 'application/json'
-      }
+      headers: { 'content-type': 'application/json' }
     })
+
     const { clientSecret } = await response.json()
 
     return clientSecret

@@ -7,7 +7,7 @@
   <div class="field">
     1234 1234 1234 1234
     <span class="brands">
-      {#each ['visa', 'master', 'american_express'] as brand}
+      {#each ['visa', 'master', 'american_express'] as brand (brand)}
         <img src="/logos/payments/{brand}.svg" alt="" />
       {/each}
     </span>

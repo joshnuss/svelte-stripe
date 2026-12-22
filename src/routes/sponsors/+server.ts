@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private'
+import { GITHUB_SPONSORS_TOKEN } from '$app/env/private'
 import { json } from '@sveltejs/kit'
 
 const query = `query {
@@ -11,13 +11,14 @@ const query = `query {
 
 export async function GET() {
   const headers = { 'cache-control': 'public, max-age=3600, s-maxage=86400' }
-  if (!env.GITHUB_SPONSORS_TOKEN) return new Response(null, { status: 204, headers })
+
+  if (!GITHUB_SPONSORS_TOKEN) return new Response(null, { status: 204, headers })
 
   try {
     const response = await fetch('https://api.github.com/graphql', {
       method: 'POST',
       headers: {
-        authorization: `Bearer ${env.GITHUB_SPONSORS_TOKEN}`,
+        authorization: `Bearer ${GITHUB_SPONSORS_TOKEN}`,
         'content-type': 'application/json'
       },
       body: JSON.stringify({ query }),

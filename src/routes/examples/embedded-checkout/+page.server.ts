@@ -1,5 +1,5 @@
 import Stripe from 'stripe'
-import { SECRET_STRIPE_KEY, DOMAIN } from '$env/static/private'
+import { SECRET_STRIPE_KEY, DOMAIN } from '$app/env/private'
 
 const stripe = new Stripe(SECRET_STRIPE_KEY, { apiVersion: '2024-11-20.acacia' })
 const return_url = new URL(

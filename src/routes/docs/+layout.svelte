@@ -2,7 +2,8 @@
   import GitHubIcon from '../GitHubIcon.svelte'
   import './docs.css'
   import { onMount } from 'svelte'
-  import { page } from '$app/stores'
+  import { page } from '$app/state'
+  import { resolve } from '$app/paths'
   import { afterNavigate } from '$app/navigation'
   import Menu from '@lucide/svelte/icons/menu'
   import X from '@lucide/svelte/icons/x'
@@ -28,8 +29,11 @@
       icons: [Rocket, CreditCard, Wallet, PanelsTopLeft, Palette, Webhook]
     },
     { label: 'Reference', items: reference, icons: [Blocks, CodeXml, History] }
-  ]
-  const path = $derived($page.url.pathname)
+  ].map(({ label, items, icons }) => ({
+    label,
+    items: items.map((item, i) => ({ ...item, Icon: icons[i] }))
+  }))
+  const path = $derived(page.url.pathname.slice(1))
   afterNavigate(() => menu.close())
 
   onMount(() => {
@@ -46,16 +50,15 @@
 
 {#snippet sidebar()}
   <nav class="sidebar" aria-label="Documentation">
-    {#each groups as group}
+    {#each groups as group (group.label)}
       <h2>{group.label}</h2>
-      {#each group.items as item, i}
-        {@const Icon = group.icons[i]}
+      {#each group.items as item (item.path)}
         <a
-          href={item.path}
+          href={resolve(item.path)}
           aria-current={path === item.path ? 'page' : undefined}
           onclick={() => menu.close()}
         >
-          <Icon size={17} />{item.title}
+          <item.Icon size={17} />{item.title}
         </a>
       {/each}
     {/each}
@@ -70,14 +73,18 @@
 <div class="docs">
   <header>
     <div class="bar">
-      <a class="brand" href="/">
+      <a class="brand" href={resolve('/')}>
         <img src="/favicon.svg" alt="" /><span>svelte<span>stripe</span></span>
       </a>
-      <a class="version" href="/docs/changelog">v{version}</a>
+      <a class="version" href={resolve('docs/changelog')}>v{version}</a>
       <nav class="tabs" aria-label="Sections">
-        <a href="/docs" class:active={guides.some((g) => g.path === path)}>Guides</a>
-        <a href="/docs/components" class:active={path === '/docs/components'}>Components</a>
-        <a href="/docs/examples" class:active={path.startsWith('/docs/examples')}>Examples</a>
+        <a href={resolve('docs')} class={{ active: guides.some((g) => g.path === path) }}>Guides</a>
+        <a href={resolve('docs/components')} class={{ active: path === 'docs/components' }}
+          >Components</a
+        >
+        <a href={resolve('docs/examples')} class={{ active: path.startsWith('docs/examples') }}
+          >Examples</a
+        >
       </nav>
       <div class="actions">
         <ThemeToggle />

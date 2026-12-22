@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import ts from 'typescript'
+import pkg from '../package.json' with { type: 'json' }
 
 // Check the published component props against every on() overload on the bound Stripe object.
-const program = ts.createProgram(['dist/index.d.ts'], {
+const { types } = pkg
+const program = ts.createProgram([types], {
   module: ts.ModuleKind.ESNext,
   moduleResolution: ts.ModuleResolutionKind.Bundler,
   target: ts.ScriptTarget.ESNext,
   strict: true
 })
 const checker = program.getTypeChecker()
-const entry = program.getSourceFile('dist/index.d.ts')
+const entry = program.getSourceFile(types)
 const exports = checker.getExportsOfModule(checker.getSymbolAtLocation(entry))
 
 for (const component of exports) {

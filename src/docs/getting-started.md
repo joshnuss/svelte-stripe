@@ -21,6 +21,17 @@ SECRET_STRIPE_KEY=sk_test_...
 
 Keep the secret key on the server. Never give it a `PUBLIC_` prefix or commit it to source control.
 
+In SvelteKit 3, declare both keys in `src/env.ts`. Only the publishable key should reach the browser.
+
+```typescript
+import { defineEnvVars } from '@sveltejs/kit/env'
+
+export const variables = defineEnvVars({
+  PUBLIC_STRIPE_KEY: { public: true, static: true },
+  SECRET_STRIPE_KEY: {}
+})
+```
+
 ## Create a payment intent
 
 Create `src/routes/payment-intent/+server.ts`. Set the amount on the server so a customer cannot change the price. This example charges $20 in US dollars.
@@ -28,7 +39,7 @@ Create `src/routes/payment-intent/+server.ts`. Set the amount on the server so a
 ```typescript
 import { json } from '@sveltejs/kit'
 import Stripe from 'stripe'
-import { SECRET_STRIPE_KEY } from '$env/static/private'
+import { SECRET_STRIPE_KEY } from '$app/env/private'
 
 const stripe = new Stripe(SECRET_STRIPE_KEY)
 
@@ -51,7 +62,7 @@ In `src/routes/+page.svelte`, load Stripe in the browser. Wait for both Stripe a
   import { onMount } from 'svelte'
   import { loadStripe, type Stripe } from '@stripe/stripe-js'
   import { Elements, PaymentElement } from 'svelte-stripe'
-  import { PUBLIC_STRIPE_KEY } from '$env/static/public'
+  import { PUBLIC_STRIPE_KEY } from '$app/env/public'
 
   let stripe = $state<Stripe | null>(null)
   let clientSecret = $state<string>()
