@@ -138,8 +138,11 @@
       grid-template-columns: 1fr;
     }
     a {
-      margin-right: 48px;
       font-size: 14px;
+    }
+    svg {
+      position: absolute;
+      right: 4px;
     }
     code {
       flex: 1;
