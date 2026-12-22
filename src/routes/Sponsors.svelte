@@ -53,9 +53,10 @@
       >
         <path
           id="sponsor-heart"
+          pathLength="100"
           d="M12 21 3.5 12.5a5.7 5.7 0 0 1 8-8l.5.5.5-.5a5.7 5.7 0 0 1 8 8Z"
         />
-        <use href="#sponsor-heart" fill="currentColor" stroke="none" opacity="0.4" />
+        <use href="#sponsor-heart" stroke-linecap="round" />
       </svg>
       And you
     </a>
@@ -131,20 +132,27 @@
     background: var(--soft);
   }
   .invite use {
-    clip-path: inset(0 100% 0 0);
+    stroke: light-dark(#c187ff, #f2dcff);
+    stroke-dasharray: 22 78;
+    opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
     .invite use {
-      animation: sweep 8s ease-in-out 2s infinite;
+      animation: sweep 8s linear 2s infinite;
     }
   }
   @keyframes sweep {
-    8% {
-      clip-path: inset(0);
+    0% {
+      stroke-dashoffset: 11;
     }
-    16%,
+    3%,
+    17% {
+      opacity: 1;
+    }
+    20%,
     100% {
-      clip-path: inset(0 0 0 100%);
+      stroke-dashoffset: -89;
+      opacity: 0;
     }
   }
   @media (max-width: 830px) {
