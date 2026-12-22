@@ -87,9 +87,11 @@
     }}
   >
     <form onsubmit={submit}>
+      <!-- payment-fields -->
       <LinkAuthenticationElement />
       <PaymentElement />
       <Address mode="billing" />
+      <!-- end payment-fields -->
 
       <button disabled={processing}>
         {#if processing}

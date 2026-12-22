@@ -53,9 +53,7 @@ Check the [payment status](https://docs.stripe.com/payments/payment-intents/veri
 Import `LinkAuthenticationElement` and `Address` from `svelte-stripe`. Add them alongside `PaymentElement` in the same form to collect an email for Link and a billing address.
 
 ```svelte
-<LinkAuthenticationElement />
-<PaymentElement />
-<Address mode="billing" />
+<!-- snippet: payment-fields -->
 ```
 
 [Try the example](/examples/payment-element) or [view the source](https://github.com/joshnuss/svelte-stripe/tree/main/src/routes/examples/payment-element).
